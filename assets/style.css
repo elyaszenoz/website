@@ -626,3 +626,44 @@ table.data tbody th { font-weight: 600; white-space: nowrap; }
   @keyframes news-new { from { background-color: var(--accent-soft); } to { background-color: transparent; } }
   @keyframes result-new { from { box-shadow: 0 0 0 2px var(--accent); } to { box-shadow: 0 0 0 2px transparent; } }
 }
+
+/* =========================================================
+   Desktop: use the width. Phones and tablets keep the single
+   column above; from 1024 px the site widens, section headings
+   move into a left column and hero figures sit on the right.
+   Running text stays at a readable line length.
+   ========================================================= */
+.desk-only { display: none; }
+@media (min-width: 1024px) {
+  :root { --wide: 72rem; }
+  .wrap, .page-wide .wrap { max-width: var(--wide); padding-left: 3rem; padding-right: 3rem; }
+
+  /* Hero: text on the left, figure and graph paper on the right */
+  .hero, .page-wide .hero.prose { max-width: none; min-height: 14rem; }
+  .hero > :not(.motif) { max-width: 44rem; }
+  .hero:has(> .motif) > :not(.motif) { max-width: min(44rem, calc(100% - 19rem)); }
+  .hero::before {
+    inset: -3rem -3rem -2rem 30%;
+    -webkit-mask-image: radial-gradient(ellipse 60% 70% at 65% 45%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse 60% 70% at 65% 45%, #000 20%, transparent 75%);
+  }
+  .motif, .desk-only.motif { display: block; position: absolute; top: .25rem; right: 1rem; left: auto; width: 17rem; margin: 0; }
+
+  /* Sections: heading in a left column, content on the right */
+  .section, .page-wide .section.prose {
+    max-width: none;
+    grid-template-columns: 13rem minmax(0, 1fr); column-gap: 4rem; align-items: start;
+  }
+  .section > * { grid-column: 2; }
+  .section > :first-child { grid-column: 1; grid-row: 1; }
+  .section > .eyebrow:first-child + h2 { grid-column: 1; grid-row: 1; margin-top: 1.75rem; }
+  .section > .section-head:first-child { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  .section > .section-head:first-child h2 { margin: 0; }
+  .section > p, .section > ul:not(.entries):not(.cv-list), .section > ol,
+  .section > .stack > p, .cv-item ul.points, .entry p, .kv dd { max-width: 46rem; }
+}
+@media (min-width: 1600px) {
+  :root { --wide: 80rem; }
+  .motif, .desk-only.motif { width: 19rem; }
+  .hero:has(> .motif) > :not(.motif) { max-width: min(44rem, calc(100% - 21rem)); }
+}
