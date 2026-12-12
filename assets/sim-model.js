@@ -50,7 +50,7 @@
     { id: 'foreign', models: ['open', 'full'], headline: 'A major foreign central bank raises rates sharply', detail: 'Capital flows abroad and your currency weakens unless you follow.', rrF: 1.5, demand: -0.3, decay: 0.7 },
     { id: 'capital', models: ['open', 'full'], headline: 'Investors pull money out of the country', detail: 'The currency drops sharply, pushing up import prices.', prem: -5, decay: 0.7 },
     { id: 'exports', models: ['open', 'full'], headline: 'Commodity export boom lifts the currency', detail: 'Export income rises and the currency strengthens.', demand: 0.7, prem: 3, decay: 0.75 },
-    { id: 'stablecoin', models: ['full'], headline: 'A large stablecoin breaks its peg and money markets freeze', detail: 'Funding markets seize up and lenders pull back.', demand: -1.2, credit: -1.5, decay: 0.6 }
+    { id: 'mmf', models: ['full'], headline: 'A large money market fund breaks the buck and funding markets freeze', detail: 'Funding markets seize up and lenders pull back.', demand: -1.2, credit: -1.5, decay: 0.6 }
   ];
   function eventById(id) { for (var k = 0; k < EVENTS.length; k++) if (EVENTS[k].id === id) return EVENTS[k]; return null; }
 
