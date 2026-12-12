@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hawkish–Dovish Detector · Elyas Zenoz</title>
+<meta name="description" content="A work-in-progress tool that scores central bank communication from dovish to hawkish.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elyas Zenoz">
+<meta property="og:title" content="Hawkish–Dovish Detector · Elyas Zenoz">
+<meta property="og:description" content="A work-in-progress tool that scores central bank communication from dovish to hawkish.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://elyas.zenoz.de/hawkish-dovish.html">
+<meta property="og:url" content="https://elyas.zenoz.de/hawkish-dovish.html">
+<meta property="og:image" content="https://elyas.zenoz.de/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Elyas Zenoz. Economics, fintech and stablecoins.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Elyas Zenoz</a>
+    <div class="header-right">
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="cv.html">CV</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch theme"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="stack-lg">
+      <section class="stack hero">
+        <a class="back" href="projects.html">&larr; Projects</a>
+        <div class="section-head" style="justify-content:flex-start;gap:1rem">
+          <p class="eyebrow">Project · 2026</p>
+          <span class="status">In progress</span>
+        </div>
+        <h1>Hawkish–Dovish Detector</h1>
+        <p class="lede">A tool that reads central bank communication, such as policy statements and speeches, and places it on a scale from dovish to hawkish.</p>
+      </section>
+
+      <section class="section">
+        <h2>The scale</h2>
+        <p>A dovish tone leans toward looser policy and supporting growth. A hawkish tone leans toward tighter policy and fighting inflation. The detector's job is to say where a given text falls between the two.</p>
+        <figure class="scale" style="margin:0" aria-label="Scale from dovish to hawkish">
+          <div class="scale-bar"><span class="needle"></span></div>
+          <div class="scale-ticks" aria-hidden="true"><span>−1.0</span><span>−0.5</span><span>0</span><span>+0.5</span><span>+1.0</span></div>
+          <div class="scale-labels"><span>Dovish</span><span>Neutral</span><span>Hawkish</span></div>
+          <figcaption class="fig-caption"><span>Fig. 1</span> The policy-tone scale. Illustration only, no results are shown yet.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section">
+        <h2>Method</h2>
+        <p>Notes on the data and the scoring method will follow here as the project develops.</p>
+      </section>
+
+      <section class="section">
+        <h2>Try it</h2>
+        <p class="muted">A working version will appear here when the detector is ready. In the meantime, the <a href="simulator.html">Central Bank Simulator</a> uses the same scale to show how markets read your own rate decisions.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="footer-left"><span>&copy; 2026 Elyas Zenoz</span><span class="footnote">Berlin · <i>ceteris paribus</i></span></span>
+    <span class="footer-links"><a href="mailto:elyaszenoz@gmail.com">elyaszenoz@gmail.com</a><a href="https://www.linkedin.com/in/elyaszenoz/">LinkedIn</a><a href="legal.html">Privacy</a></span>
+  </div>
+</footer>
+</body>
+</html>
