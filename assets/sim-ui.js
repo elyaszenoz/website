@@ -383,6 +383,14 @@
     if (s.pi > 3) return 'Much of this inflation comes from costs we cannot control. Crushing demand won\'t fix it quickly.';
     return 'The economy is near balance. There is no need for drama.';
   }
+  // Advice starts hidden so players decide on their own first.
+  function setBoard(open) {
+    var t = $('board-toggle');
+    t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    text(t, open ? 'Hide advice' : 'Show advice');
+    $('board-list').hidden = !open;
+    $('board-hint').hidden = open;
+  }
   function renderBoard() {
     var wrap = $('board-list'); wrap.innerHTML = '';
     var adv = S.advice(game);
@@ -489,6 +497,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-fg]'), function (b) {
       b.addEventListener('click', function () { prop.fg = +b.getAttribute('data-fg'); renderDecision(); });
     });
+    $('board-toggle').addEventListener('click', function () { setBoard(this.getAttribute('aria-expanded') !== 'true'); });
     $('d-reset').addEventListener('click', function () { prop = { i: game.i, qe: game.qe, ccyb: game.ccyb, fg: 0 }; renderDecision(); });
     $('d-go').addEventListener('click', announce);
     $('e-replay').addEventListener('click', function () { startGame(game.seed); });

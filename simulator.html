@@ -84,7 +84,7 @@
             <ol class="howto-steps">
               <li><strong>Read the news.</strong> Each quarter opens with a briefing. Shocks hit the economy the same quarter.</li>
               <li><strong>Check the dashboard.</strong> Inflation should sit in the 1–3% band. The output gap shows whether the economy runs hot or cold.</li>
-              <li><strong>Hear your board.</strong> Your chief economist, a hawk and a dove each recommend a move. Take one with <em>Use this</em>, or make your own call.</li>
+              <li><strong>Hear your board, if you want.</strong> Your chief economist, a hawk and a dove each recommend a move. Their advice starts hidden so you can decide on your own first. Open it with <em>Show advice</em> and take a recommendation with <em>Use this</em>, or make your own call.</li>
               <li><strong>Set your policy.</strong> The dashed lines show the staff projection for your proposed rate, so you can see the likely effect before you commit.</li>
               <li><strong>Announce.</strong> The quarter plays out with a little random noise. After 24 quarters you get a grade and a comparison with an autopilot.</li>
             </ol>
@@ -178,8 +178,12 @@
                 </div>
 
                 <div class="board" aria-labelledby="board-title">
-                  <h3 class="board-title" id="board-title">Your board recommends</h3>
-                  <div id="board-list" class="board-list"></div>
+                  <div class="board-head">
+                    <h3 class="board-title" id="board-title">Your board recommends</h3>
+                    <button type="button" class="btn-link board-toggle" id="board-toggle" aria-expanded="false" aria-controls="board-list">Show advice</button>
+                  </div>
+                  <p class="board-hint small muted" id="board-hint">Advice is hidden so you can make your own call first. Open it whenever you want a second opinion.</p>
+                  <div id="board-list" class="board-list" hidden></div>
                 </div>
               </div>
 
