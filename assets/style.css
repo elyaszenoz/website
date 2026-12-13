@@ -486,6 +486,10 @@ h3 { font-size: var(--step-1); }
 /* board */
 .board { display: grid; gap: .75rem; }
 .board-title { font-size: var(--step-1); }
+.board-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; flex-wrap: wrap; }
+.board-toggle { white-space: nowrap; }
+.board-hint { margin: 0; }
+.board-hint[hidden], .board-list[hidden] { display: none; }
 .board-list { display: grid; gap: 0; border-top: 1px solid var(--rule); }
 .advisor { display: grid; gap: .3rem; padding: .9rem 0; border-bottom: 1px solid var(--rule); }
 .advisor-head { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
