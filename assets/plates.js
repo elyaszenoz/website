@@ -19,7 +19,7 @@
       return {
         svg: axes('Y', 'i') + (m ? lm(0, 'd-ghost') : '') + line('d-ghost', L, y, x, y) + line('d-ghost', x, y, x, B) +
           line('d-line', 60, 40, 280, 170) + lm(m, 'd-line') + label(66, 34, 'IS') + label(end + 7, 170 - k * (end - 60 - m) + 3, 'LM') + dot(x, y),
-        say: m > 0 ? 'More money: the interest rate falls and output rises.' : m < 0 ? 'Less money: the interest rate rises and output falls.' : 'One interest rate and one level of output clear both markets.'
+        say: m > 0 ? 'More money: the interest rate falls and output rises.' : m < 0 ? 'Less money: the interest rate rises and output falls.' : 'One interest rate and one level of output balance the goods and money markets.'
       };
     },
     // Linear demand P = 100 − Q and supply P = Q with a tax wedge t.
@@ -33,18 +33,18 @@
           label(X(80) + 6, Y(80) + 4, 'S') + label(X(80) + 6, Y(20) + 6, 'D') +
           (t >= 14 && q >= 22 ? label((L + X(q)) / 2, Y(50) + 5, 'revenue', 'on', 'middle') : '') +
           (t >= 38 ? label(X(q) + 6, Y(50) + 5, 'loss', 'on') : ''),
-        say: t === 0 ? 'No tax: every trade worth making happens.' :
-          'A tax of ' + t + ' raises ' + Math.round(revenue).toLocaleString('en') + ' and destroys ' + Math.round(loss).toLocaleString('en') + ' in gains from trade.' + (t > 50 ? ' A lower tax would raise more.' : '')
+        say: t === 0 ? 'No tax: every trade that benefits buyer and seller happens.' :
+          'A tax of ' + t + ' raises ' + Math.round(revenue).toLocaleString('en') + ' in revenue and costs ' + Math.round(loss).toLocaleString('en') + ' in deadweight loss.' + (t > 50 ? ' A lower tax would raise more.' : '')
       };
     },
     // Guns and butter: a quarter-circle production frontier.
     war: function (g) {
-      var f = function (v) { return 100 * Math.sqrt(1 - v * v / 1e4); }, b = f(g);
+      var f = function (v) { return 100 * Math.sqrt(1 - v * v / 1e4); }, b = f(g), cost = b - f(g + 1);
       var x = L + 2.5 * g, y = B - 1.62 * b;
       return {
         svg: '<path class="d-can" d="M' + L + ' ' + B + 'V28A250 162 0 0 1 290 ' + B + 'Z"/>' + axes('guns', '') + label(L + 8, 20, 'butter') +
           line('d-ghost', L, y, x, y) + line('d-ghost', x, y, x, B) + dot(x, y),
-        say: g + ' guns leave room for ' + Math.round(b) + ' butter. The next gun costs ' + (b - f(g + 1)).toFixed(1) + ' butter.'
+        say: g + ' guns leave room for ' + Math.round(b) + ' butter. The next gun costs ' + (cost < 0.05 ? 'almost no' : cost.toFixed(1)) + ' butter.'
       };
     }
   };
