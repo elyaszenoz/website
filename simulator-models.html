@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Simulator Model Notes · Elyas Zenoz</title>
-<meta name="description" content="The equations behind the Central Bank Simulator: a small New Keynesian model, an open-economy extension, and a full toolkit with forward guidance, QE and a credit cycle.">
+<meta name="description" content="The equations behind the Central Bank Simulator: three nested economies, four models of how people form expectations, and the policy rules you are compared with.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Elyas Zenoz">
 <meta property="og:title" content="Simulator Model Notes · Elyas Zenoz">
-<meta property="og:description" content="The equations behind the Central Bank Simulator: a small New Keynesian model, an open-economy extension, and a full toolkit with forward guidance, QE and a credit cycle.">
+<meta property="og:description" content="The equations behind the Central Bank Simulator: three nested economies, four models of how people form expectations, and the policy rules you are compared with.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://elyas.zenoz.de/simulator-models.html">
 <meta property="og:url" content="https://elyas.zenoz.de/simulator-models.html">
@@ -21,8 +21,8 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=2026-12-13">
-<script src="assets/site.js?v=2026-12-13" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=2026-12-22">
+<script src="assets/site.js?v=2026-12-22" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -53,9 +53,9 @@
         <a class="back" href="simulator.html">&larr; Central Bank Simulator</a>
         <p class="eyebrow">Model notes</p>
         <h1>How the simulator works</h1>
-        <p class="lede">The game runs on three nested models, from a textbook closed economy to a toolkit with forward guidance, bond purchases and a credit cycle. This page sets out every equation and parameter, so you can see exactly what you are playing against.</p>
+        <p class="lede">The game combines three nested economies, from a textbook closed economy to a toolkit with bond purchases and a credit cycle, with four models of how people form expectations. This page sets out every equation and parameter, so you can see exactly what you are playing against.</p>
         <nav class="toc" aria-label="On this page">
-          <a href="#notation">Notation</a><a href="#m1">1 · Closed economy</a><a href="#m2">2 · Open economy</a><a href="#m3">3 · Full toolkit</a><a href="#board">The board</a><a href="#scenarios">Scenarios</a><a href="#scoring">Scoring</a><a href="#results">Simulation results</a><a href="#limits">Limitations</a><a href="#reading">Further reading</a>
+          <a href="#notation">Notation</a><a href="#m1">1 · Closed economy</a><a href="#m2">2 · Open economy</a><a href="#m3">3 · Full toolkit</a><a href="#people">How people think</a><a href="#board">Board and rules</a><a href="#scenarios">Scenarios</a><a href="#scoring">Scoring</a><a href="#results">Simulation results</a><a href="#limits">Limitations</a><a href="#reading">Further reading</a>
         </nav>
       </section>
 
@@ -71,7 +71,7 @@
               <tr><td><var>i</var><sub>t</sub></td><td>Policy rate, set by you in steps of 25 bp, at most 100 bp per quarter and never below zero.</td></tr>
               <tr><td><var>r</var><sub>t</sub></td><td>Real policy rate, <var>i</var><sub>t</sub> − <var>π</var><sup>e</sup><sub>t</sub>.</td></tr>
               <tr><td><var>r</var>*<sub>t</sub></td><td>Neutral real rate. Starts at 1 (0 in the liquidity trap) and shifts after some shocks.</td></tr>
-              <tr><td><var>κ</var><sub>t</sub></td><td>Credibility, between 0.10 and 0.95. Shown in the game as a percentage.</td></tr>
+              <tr><td><var>κ</var><sub>t</sub></td><td>Credibility: the weight of the target in people's expectations. Shown in the game as a percentage. Its exact meaning depends on the <a href="#people">expectations model</a>.</td></tr>
               <tr><td><var>d</var><sub>t</sub>, <var>s</var><sub>t</sub></td><td>Demand and supply (cost) shocks from news events. They shrink each quarter by the event's decay factor, usually 0.6–0.8.</td></tr>
               <tr><td><var>ε</var><sup>d</sup><sub>t</sub>, <var>ε</var><sup>s</sup><sub>t</sub></td><td>Random noise, normally distributed with standard deviations 0.3 and 0.2.</td></tr>
               <tr><td><var>u</var><sub>t</sub></td><td>Unemployment, from Okun's law: <var>u</var><sub>t</sub> = 4.8 − 0.5·<var>y</var><sub>t</sub>.</td></tr>
@@ -83,7 +83,7 @@
       <section class="section" id="m1">
         <p class="eyebrow">Level 1</p>
         <h2>Closed economy</h2>
-        <p>A three-equation New Keynesian model in the spirit of Clarida, Galí and Gertler (1999), with backward-looking elements so that policy works with a lag.</p>
+        <p>A three-equation New Keynesian model in the spirit of Clarida, Galí and Gertler (1999), with backward-looking elements so that policy works with a lag. Equations (1) and (4) are the “Credibility” model of expectations; the three alternatives are <a href="#people">below</a>.</p>
 
         <div class="eq"><div class="eq-body"><var>π</var><sup>e</sup><sub>t</sub> = <var>κ</var><sub>t−1</sub>·<var>π</var>* + (1 − <var>κ</var><sub>t−1</sub>)·(0.8·<var>π</var><sub>t−1</sub> + 0.2·<var>π</var>*)</div><span class="eq-no">(1)</span></div>
         <p class="eq-note"><strong>Expectations.</strong> The credible share of the public expects the target. The rest extrapolates last quarter's inflation, with a small pull back towards target. When credibility is low, inflation becomes self-perpetuating.</p>
@@ -130,14 +130,39 @@
         <p>When a crisis hits, demand falls by 2.6 − 0.6·<var>b</var> points (so a full 2.5% buffer cuts the hit by more than half), the neutral rate drops by 0.4 and the credit gap resets to −4. Crises are at least seven quarters apart. Holding more than 20% of GDP in bonds while inflation is above 3% also costs 0.02 credibility per quarter.</p>
       </section>
 
+      <section class="section" id="people">
+        <h2>How people think</h2>
+        <p>Every economy above can be combined with one of four models of expectations. They replace equations (1) and (4); everything else stays the same. In all of them, breaking your own guidance costs 0.08 of <var>κ</var> or speeds up doubts, and guidance enters as in (8).</p>
+
+        <h3>Full trust</h3>
+        <p class="eq-note" style="margin-top:0">Equation (1) with <var>κ</var> = 0.90. Only broken promises, or heavy bond purchases at high inflation, lower it, and it recovers by 0.02 a quarter.</p>
+
+        <h3>Credibility</h3>
+        <p class="eq-note" style="margin-top:0">Equations (1) and (4) as written. The standard setting.</p>
+
+        <h3>Rival forecasts</h3>
+        <div class="eq"><div class="eq-body"><var>π</var><sup>e</sup><sub>t</sub> = <var>κ</var><sub>t−1</sub>·<var>π</var>* + (1 − <var>κ</var><sub>t−1</sub>)·<var>f</var><sub>t</sub>, &nbsp; <var>f</var><sub>t</sub> = 0.85·<var>π</var><sub>t−1</sub> + 0.15·<var>π</var>* + 0.1·Δ<var>π</var><sub>t−1</sub></div><span class="eq-no">(1a)</span></div>
+        <div class="eq"><div class="eq-body"><var>κ</var><sub>t</sub> = 0.65·<var>κ</var><sub>t−1</sub> + 0.35 / (1 + exp(0.5·(<var>U</var><sup>target</sup><sub>t</sub> − <var>U</var><sup>trend</sup><sub>t</sub>) − 1.6))</div><span class="eq-no">(4a)</span></div>
+        <p class="eq-note"><var>κ</var> is now the share of people who believe in the target; the others follow the trend. <var>U</var> is each camp's sum of squared forecast errors, discounted by 0.7 a quarter. The camp that has been right lately gains followers, in the spirit of Brock and Hommes (1997) and De Grauwe (2011). <var>κ</var> stays between 0.20 and 0.95.</p>
+
+        <h3>Long memory</h3>
+        <div class="eq"><div class="eq-body"><var>π</var><sup>e</sup><sub>t</sub> = 0.75·<var>m</var><sub>t−1</sub> + 0.25·<var>π</var><sub>t−1</sub>, &nbsp; <var>m</var><sub>t</sub> = <var>m</var><sub>t−1</sub> + <var>g</var><sub>t</sub>·(<var>π</var><sub>t</sub> − <var>m</var><sub>t−1</sub>) + 0.04·(<var>π</var>* − <var>m</var><sub>t−1</sub>)</div><span class="eq-no">(1b)</span></div>
+        <p class="eq-note">People hold a long-run view <var>m</var>. While forecasts come true the learning speed <var>g</var> fades by 20% a quarter, down to 0.03. When the average recent miss passes 1.2 points it jumps to 0.20 and the anchor starts to slip. Learning speeds that depend on past mistakes follow Marcet and Nicolini (2003) and Carvalho et al. (2023). The game shows anchoring as 0.95 − 0.2·|<var>m</var> − 2| − 1.5·(<var>g</var> − 0.03).</p>
+
+        <h3>Model desk and mystery mode</h3>
+        <p>All four publics are updated every quarter from the same inflation data, whichever one runs the economy. That gives four forecasts for one decision, and a track record: the “average miss” is how far each model's expected inflation was from the one that would explain the outcome, given the news, demand and the exchange rate, averaged over the term so far. In mystery mode one model is drawn with equal chances. With the Taylor rule in charge, the model with the smallest miss after three years is the true one in about 80% of terms.</p>
+      </section>
+
       <section class="section" id="board">
-        <h2>The board</h2>
+        <h2>Board and rules</h2>
         <p>Three advisers recommend a policy each quarter. They know the true neutral rate, which a real board would have to estimate.</p>
         <dl class="kv">
           <dt>Chief economist</dt><dd>The Taylor (1993) rule: <var>i</var> = <var>r</var>* + <var>π</var> + 0.5·(<var>π</var> − 2) + 0.5·<var>y</var>, rounded to 25 bp and capped at 100 bp a quarter. At the zero bound in the full toolkit, adds 5% of GDP of QE and signals low rates. Sets the buffer to about 0.4 × the credit gap and releases it in a crisis. Never breaks last quarter's guidance.</dd>
           <dt>Hawk</dt><dd><var>i</var> = <var>r</var>* + <var>π</var> + 1.0·(<var>π</var> − 2) + 0.2·<var>y</var> + 0.25. Reacts twice as hard to inflation and does not like QE.</dd>
           <dt>Dove</dt><dd><var>i</var> = <var>r</var>* + <var>π</var> + 0.25·(<var>π</var> − 2) + 0.9·<var>y</var> − 0.25, in steps of at most 50 bp.</dd>
-          <dt>Staff projection</dt><dd>The dashed lines run equations (1)–(10) forward for up to eight quarters with your proposed settings held fixed, no noise, no news and no crises.</dd>
+          <dt>Nominal GDP rule</dt><dd><var>i</var> = <var>r</var>* + <var>π</var> + 0.25·(<var>π</var> − 2) + 0.5·<var>x</var>, where <var>x</var> is how far nominal GDP is from a path that grows 4% a year, limited to ±4%. It makes up part of past misses, an idea close to the nominal GDP level target discussed by Woodford (2012). Other instruments follow the chief economist.</dd>
+          <dt>Never move</dt><dd>Keeps every instrument where you inherited it.</dd>
+          <dt>Staff projection</dt><dd>The dashed lines run equations (1)–(10) forward for up to eight quarters with your proposed settings held fixed, no noise, no news and no crises. They use the expectations model you select on the model desk.</dd>
           <dt>Market reading</dt><dd>The hawkish–dovish needle compares your proposal with the chief economist's recommendation, which is what markets expect, and adds the direction of the move and any guidance.</dd>
         </dl>
       </section>
@@ -152,49 +177,71 @@
               <tr><th scope="row">Stagflation</th><td>8.0</td><td>−0.5</td><td>4.50</td><td>25%</td><td>1.0</td><td>0.0</td><td>Second oil shock in 2027 Q3, then two random events. Dismissal only above 11% inflation.</td></tr>
               <tr><th scope="row">Liquidity trap</th><td>0.3</td><td>−3.0</td><td>0.25</td><td>55%</td><td>0.0</td><td>−3.0</td><td>Global slowdown in 2027 Q2, then two random events.</td></tr>
               <tr><th scope="row">Credit boom</th><td>2.9</td><td>+2.0</td><td>1.50</td><td>65%</td><td>1.0</td><td>+5.0</td><td>Housing boom in 2027 Q3, then two random events.</td></tr>
+              <tr><th scope="row">Great Recession</th><td>2.7</td><td>+1.0</td><td>4.75</td><td>70%</td><td>1.5</td><td>+4.0</td><td>Housing bust in 2027 Q2, bank collapse in 2028 Q1, then one random event.</td></tr>
+              <tr><th scope="row">Reopening</th><td>1.4</td><td>−1.5</td><td>0.25</td><td>75%</td><td>0.5</td><td>+1.0</td><td>Spending surge in 2027 Q2, supply jams in 2027 Q4, energy shock in 2028 Q3, then one random event. Dismissal only above 10% inflation.</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="small muted">The credit gap only exists in the full toolkit. Random events never fall in the first three quarters and never land in back-to-back quarters. Open-economy events (foreign rate hikes, capital flight, export booms) only appear in levels 2 and 3, and the money market fund run only in level 3.</p>
+        <p class="small muted">The last two are loosely based on 2007 and 2021. They are not calibrated to those episodes. The credit gap only exists in the full toolkit. Random events never fall in the first three quarters and never land in back-to-back quarters. Open-economy events (foreign rate hikes, capital flight, export booms) only appear in levels 2 and 3, and the money market fund run only in level 3.</p>
+        <p>You can also switch on three government measures, each once per term: tariffs (a cost shock of 1.5 and weaker demand), limits on migration (a slow cost shock of 0.8 and a slightly lower neutral rate) and deficit spending (a demand shock of 1.3 and a neutral rate 0.5 higher). The rules you are compared with face them in the same quarter.</p>
       </section>
 
       <section class="section" id="scoring">
         <h2>Scoring</h2>
         <div class="eq"><div class="eq-body"><var>L</var><sub>t</sub> = (<var>π</var><sub>t</sub> − 2)² + ½·<var>y</var><sub>t</sub>² + ¼·(<var>i</var><sub>t</sub> − <var>i</var><sub>t−1</sub>)²</div><span class="eq-no">(11)</span></div>
         <p class="eq-note">The standard quadratic loss of the inflation-targeting literature, with a small penalty on interest-rate volatility.</p>
-        <p>Your points are 100 − <var>k</var>·<var>L̄</var>, where <var>L̄</var> is your average loss and <var>k</var> is set per scenario and model so that the chief economist's rule, played on autopilot, scores a median of about 72 over 400 simulated terms. Grades: A from 80, B from 68, C from 55, D from 40. Two quarters in a row of inflation above the scenario limit (7%, or 11% in stagflation), deflation below −2.5% or an output gap below −6% end the term early, and the score is capped at 25.</p>
-        <p>At the end of each term the game replays the same seed with the autopilot, so the comparison uses exactly the same shocks.</p>
+        <p>Your points are 100 − <var>k</var>·<var>L̄</var>, where <var>L̄</var> is your average loss and <var>k</var> is set per scenario, economy and expectations model so that the chief economist's rule, played on autopilot, scores a median of about 72 over 400 simulated terms. Grades: A from 80, B from 68, C from 55, D from 40. Two quarters in a row of inflation above the scenario limit (7%, 10% in the reopening, 11% in stagflation), deflation below −2.5% or an output gap below −6% end the term early, and the score is capped at 25.</p>
+        <p>At the end of each term the game replays the same seed with the two rules and with no moves at all, so the comparison uses exactly the same shocks.</p>
       </section>
 
       <section class="section" id="results">
         <h2>Simulation results</h2>
-        <p>Median points over 400 simulated terms per row, with the share of terms that ended in dismissal. "Never move" keeps every instrument where it started.</p>
+        <p>Median points over 400 simulated terms per row, with the share of terms that ended in dismissal. This table uses the “Credibility” model of expectations.</p>
         <div class="table-scroll">
           <table class="data">
-            <thead><tr><th>Scenario</th><th>Model</th><th>Autopilot</th><th>Always hawk</th><th>Always dove</th><th>Never move</th></tr></thead>
+            <thead><tr><th>Scenario</th><th>Economy</th><th>Taylor</th><th>NGDP</th><th>Always hawk</th><th>Always dove</th><th>Never move</th></tr></thead>
             <tbody>
-<tr><th scope="row">Random term</th><td>Closed</td><td>72<span class="muted"> · 0%</span></td><td>68<span class="muted"> · 0%</span></td><td>66<span class="muted"> · 1%</span></td><td>34<span class="muted"> · 14%</span></td></tr>
-<tr><th scope="row">Random term</th><td>Open</td><td>74<span class="muted"> · 0%</span></td><td>70<span class="muted"> · 0%</span></td><td>66<span class="muted"> · 0%</span></td><td>0<span class="muted"> · 54%</span></td></tr>
-<tr><th scope="row">Random term</th><td>Full toolkit</td><td>72<span class="muted"> · 1%</span></td><td>68<span class="muted"> · 1%</span></td><td>69<span class="muted"> · 0%</span></td><td>0<span class="muted"> · 28%</span></td></tr>
-<tr><th scope="row">Stagflation</th><td>Closed</td><td>72<span class="muted"> · 0%</span></td><td>53<span class="muted"> · 2%</span></td><td>67<span class="muted"> · 0%</span></td><td>31<span class="muted"> · 16%</span></td></tr>
-<tr><th scope="row">Stagflation</th><td>Open</td><td>71<span class="muted"> · 0%</span></td><td>0<span class="muted"> · 35%</span></td><td>55<span class="muted"> · 9%</span></td><td>0<span class="muted"> · 63%</span></td></tr>
-<tr><th scope="row">Stagflation</th><td>Full toolkit</td><td>71<span class="muted"> · 0%</span></td><td>0<span class="muted"> · 35%</span></td><td>61<span class="muted"> · 3%</span></td><td>0<span class="muted"> · 53%</span></td></tr>
-<tr><th scope="row">Liquidity trap</th><td>Closed</td><td>72<span class="muted"> · 0%</span></td><td>71<span class="muted"> · 0%</span></td><td>70<span class="muted"> · 0%</span></td><td>0<span class="muted"> · 34%</span></td></tr>
-<tr><th scope="row">Liquidity trap</th><td>Open</td><td>74<span class="muted"> · 0%</span></td><td>72<span class="muted"> · 0%</span></td><td>67<span class="muted"> · 0%</span></td><td>0<span class="muted"> · 96%</span></td></tr>
-<tr><th scope="row">Liquidity trap</th><td>Full toolkit</td><td>73<span class="muted"> · 0%</span></td><td>63<span class="muted"> · 0%</span></td><td>64<span class="muted"> · 1%</span></td><td>0<span class="muted"> · 65%</span></td></tr>
-<tr><th scope="row">Credit boom</th><td>Closed</td><td>71<span class="muted"> · 0%</span></td><td>69<span class="muted"> · 0%</span></td><td>45<span class="muted"> · 1%</span></td><td>0<span class="muted"> · 92%</span></td></tr>
-<tr><th scope="row">Credit boom</th><td>Open</td><td>72<span class="muted"> · 0%</span></td><td>70<span class="muted"> · 0%</span></td><td>29<span class="muted"> · 2%</span></td><td>0<span class="muted"> · 100%</span></td></tr>
-<tr><th scope="row">Credit boom</th><td>Full toolkit</td><td>71<span class="muted"> · 0%</span></td><td>69<span class="muted"> · 1%</span></td><td>49<span class="muted"> · 0%</span></td><td>0<span class="muted"> · 40%</span></td></tr>
+<tr><th scope="row">Random term</th><td>Closed</td><td>72<span class="muted"> · 0%</span></td><td>71<span class="muted"> · 0%</span></td><td>68<span class="muted"> · 0%</span></td><td>66<span class="muted"> · 1%</span></td><td>34<span class="muted"> · 14%</span></td></tr>
+<tr><th scope="row">Random term</th><td>Open</td><td>74<span class="muted"> · 0%</span></td><td>73<span class="muted"> · 0%</span></td><td>70<span class="muted"> · 0%</span></td><td>66<span class="muted"> · 0%</span></td><td>0<span class="muted"> · 54%</span></td></tr>
+<tr><th scope="row">Random term</th><td>Full toolkit</td><td>72<span class="muted"> · 1%</span></td><td>72<span class="muted"> · 0%</span></td><td>68<span class="muted"> · 1%</span></td><td>69<span class="muted"> · 0%</span></td><td>0<span class="muted"> · 28%</span></td></tr>
+<tr><th scope="row">Stagflation</th><td>Closed</td><td>72<span class="muted"> · 0%</span></td><td>68<span class="muted"> · 0%</span></td><td>53<span class="muted"> · 2%</span></td><td>67<span class="muted"> · 0%</span></td><td>31<span class="muted"> · 16%</span></td></tr>
+<tr><th scope="row">Stagflation</th><td>Open</td><td>71<span class="muted"> · 0%</span></td><td>63<span class="muted"> · 2%</span></td><td>0<span class="muted"> · 35%</span></td><td>55<span class="muted"> · 9%</span></td><td>0<span class="muted"> · 63%</span></td></tr>
+<tr><th scope="row">Stagflation</th><td>Full toolkit</td><td>71<span class="muted"> · 0%</span></td><td>63<span class="muted"> · 2%</span></td><td>0<span class="muted"> · 35%</span></td><td>61<span class="muted"> · 3%</span></td><td>0<span class="muted"> · 53%</span></td></tr>
+<tr><th scope="row">Liquidity trap</th><td>Closed</td><td>72<span class="muted"> · 0%</span></td><td>68<span class="muted"> · 0%</span></td><td>71<span class="muted"> · 0%</span></td><td>70<span class="muted"> · 0%</span></td><td>0<span class="muted"> · 34%</span></td></tr>
+<tr><th scope="row">Liquidity trap</th><td>Open</td><td>74<span class="muted"> · 0%</span></td><td>66<span class="muted"> · 0%</span></td><td>72<span class="muted"> · 0%</span></td><td>67<span class="muted"> · 0%</span></td><td>0<span class="muted"> · 96%</span></td></tr>
+<tr><th scope="row">Liquidity trap</th><td>Full toolkit</td><td>73<span class="muted"> · 0%</span></td><td>65<span class="muted"> · 0%</span></td><td>63<span class="muted"> · 0%</span></td><td>64<span class="muted"> · 1%</span></td><td>0<span class="muted"> · 65%</span></td></tr>
+<tr><th scope="row">Credit boom</th><td>Closed</td><td>71<span class="muted"> · 0%</span></td><td>68<span class="muted"> · 0%</span></td><td>69<span class="muted"> · 0%</span></td><td>45<span class="muted"> · 1%</span></td><td>0<span class="muted"> · 92%</span></td></tr>
+<tr><th scope="row">Credit boom</th><td>Open</td><td>72<span class="muted"> · 0%</span></td><td>68<span class="muted"> · 0%</span></td><td>70<span class="muted"> · 0%</span></td><td>29<span class="muted"> · 2%</span></td><td>0<span class="muted"> · 100%</span></td></tr>
+<tr><th scope="row">Credit boom</th><td>Full toolkit</td><td>71<span class="muted"> · 0%</span></td><td>69<span class="muted"> · 0%</span></td><td>69<span class="muted"> · 1%</span></td><td>49<span class="muted"> · 0%</span></td><td>0<span class="muted"> · 40%</span></td></tr>
+<tr><th scope="row">Great Recession</th><td>Closed</td><td>72<span class="muted"> · 0%</span></td><td>76<span class="muted"> · 0%</span></td><td>66<span class="muted"> · 0%</span></td><td>37<span class="muted"> · 3%</span></td><td>0<span class="muted"> · 100%</span></td></tr>
+<tr><th scope="row">Great Recession</th><td>Open</td><td>72<span class="muted"> · 0%</span></td><td>77<span class="muted"> · 0%</span></td><td>65<span class="muted"> · 0%</span></td><td>2<span class="muted"> · 11%</span></td><td>0<span class="muted"> · 100%</span></td></tr>
+<tr><th scope="row">Great Recession</th><td>Full toolkit</td><td>72<span class="muted"> · 4%</span></td><td>77<span class="muted"> · 3%</span></td><td>60<span class="muted"> · 4%</span></td><td>38<span class="muted"> · 5%</span></td><td>0<span class="muted"> · 100%</span></td></tr>
+<tr><th scope="row">Reopening</th><td>Closed</td><td>72<span class="muted"> · 0%</span></td><td>65<span class="muted"> · 0%</span></td><td>69<span class="muted"> · 0%</span></td><td>36<span class="muted"> · 0%</span></td><td>0<span class="muted"> · 88%</span></td></tr>
+<tr><th scope="row">Reopening</th><td>Open</td><td>72<span class="muted"> · 0%</span></td><td>70<span class="muted"> · 0%</span></td><td>73<span class="muted"> · 0%</span></td><td>0<span class="muted"> · 3%</span></td><td>0<span class="muted"> · 100%</span></td></tr>
+<tr><th scope="row">Reopening</th><td>Full toolkit</td><td>72<span class="muted"> · 0%</span></td><td>70<span class="muted"> · 1%</span></td><td>72<span class="muted"> · 1%</span></td><td>8<span class="muted"> · 1%</span></td><td>0<span class="muted"> · 63%</span></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="small muted">Numbers come from the model as published in November 2026. A few patterns: never moving almost always fails; the dove's small steps hurt most in the credit boom; the hawk is dismissed in about a third of open-economy stagflation terms, because overtightening drives the economy into a deep recession.</p>
+        <p>All scenarios and economies together, by how people think:</p>
+        <div class="table-scroll">
+          <table class="data">
+            <thead><tr><th>Expectations</th><th>Taylor</th><th>NGDP</th><th>Always hawk</th><th>Always dove</th><th>Never move</th></tr></thead>
+            <tbody>
+<tr><th scope="row">Full trust</th><td>72<span class="muted"> · 0%</span></td><td>70<span class="muted"> · 0%</span></td><td>68<span class="muted"> · 0%</span></td><td>56<span class="muted"> · 1%</span></td><td>0<span class="muted"> · 17%</span></td></tr>
+<tr><th scope="row">Credibility</th><td>72<span class="muted"> · 0%</span></td><td>70<span class="muted"> · 0%</span></td><td>66<span class="muted"> · 4%</span></td><td>47<span class="muted"> · 2%</span></td><td>0<span class="muted"> · 67%</span></td></tr>
+<tr><th scope="row">Rival forecasts</th><td>72<span class="muted"> · 2%</span></td><td>70<span class="muted"> · 4%</span></td><td>64<span class="muted"> · 12%</span></td><td>11<span class="muted"> · 30%</span></td><td>0<span class="muted"> · 79%</span></td></tr>
+<tr><th scope="row">Long memory</th><td>72<span class="muted"> · 0%</span></td><td>72<span class="muted"> · 0%</span></td><td>70<span class="muted"> · 1%</span></td><td>49<span class="muted"> · 6%</span></td><td>0<span class="muted"> · 85%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">Numbers come from the model as published in December 2026. A few patterns: never moving almost always fails. The nominal GDP rule does better in the Great Recession, where making up for lost ground helps, and worse in the liquidity trap. Moving slowly costs least when people trust the target and most when they can switch to following the trend. Because points are scaled so the Taylor rule scores about 72 everywhere, compare strategies within a row, not across rows.</p>
       </section>
 
       <section class="section" id="limits">
         <h2>Limitations</h2>
         <ul class="tips">
           <li>The parameters are illustrative. They are chosen to produce realistic-looking dynamics, not estimated from any country's data.</li>
+          <li>The four expectations models are simplified versions of ideas in the literature, not replications of the papers cited.</li>
           <li>Expectations are partly adaptive. In a fully forward-looking New Keynesian model, credible announcements would work much faster.</li>
           <li>Fiscal policy, the labour market and the banking system are reduced to single shocks or single equations.</li>
           <li>The policy rate cannot go below zero. Several real central banks have used slightly negative rates.</li>
@@ -207,14 +254,20 @@
         <ul class="refs">
           <li>Ball, L. (1999). Policy rules for open economies. In J. B. Taylor (Ed.), <em>Monetary Policy Rules</em>. University of Chicago Press.</li>
           <li>Bernanke, B. S. (2020). The new tools of monetary policy. <em>American Economic Review</em>, 110(4).</li>
+          <li>Brock, W. A., &amp; Hommes, C. H. (1997). A rational route to randomness. <em>Econometrica</em>, 65(5).</li>
+          <li>Carvalho, C., Eusepi, S., Moench, E., &amp; Preston, B. (2023). Anchored inflation expectations. <em>American Economic Journal: Macroeconomics</em>, 15(1).</li>
           <li>Clarida, R., Galí, J., &amp; Gertler, M. (1999). The science of monetary policy: A New Keynesian perspective. <em>Journal of Economic Literature</em>, 37(4).</li>
+          <li>De Grauwe, P. (2011). Animal spirits and monetary policy. <em>Economic Theory</em>, 47(2–3).</li>
           <li>Drehmann, M., Borio, C., &amp; Tsatsaronis, K. (2011). Anchoring countercyclical capital buffers: The role of credit aggregates. <em>BIS Working Papers</em>, No. 355.</li>
           <li>Eggertsson, G. B., &amp; Woodford, M. (2003). The zero bound on interest rates and optimal monetary policy. <em>Brookings Papers on Economic Activity</em>, 2003(1).</li>
           <li>Galí, J. (2015). <em>Monetary Policy, Inflation, and the Business Cycle</em> (2nd ed.). Princeton University Press.</li>
+          <li>Marcet, A., &amp; Nicolini, J. P. (2003). Recurrent hyperinflations and learning. <em>American Economic Review</em>, 93(5).</li>
           <li>Okun, A. M. (1962). Potential GNP: Its measurement and significance. <em>Proceedings of the Business and Economic Statistics Section, American Statistical Association</em>.</li>
           <li>Svensson, L. E. O. (2000). Open-economy inflation targeting. <em>Journal of International Economics</em>, 50(1).</li>
           <li>Taylor, J. B. (1993). Discretion versus policy rules in practice. <em>Carnegie-Rochester Conference Series on Public Policy</em>, 39.</li>
+          <li>Woodford, M. (2012). Methods of policy accommodation at the interest-rate lower bound. <em>Jackson Hole Economic Policy Symposium</em>, Federal Reserve Bank of Kansas City.</li>
         </ul>
+        <p>The idea of a policy desk with rival expectations models, rules to compare with and shareable game codes comes from the <a href="https://analogueintel.com/">Central Bank Simulator by Analogue Intel</a>. The equations, code and design here are separate.</p>
         <p><a href="simulator.html">&larr; Back to the simulator</a></p>
       </section>
     </div>

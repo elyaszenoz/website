@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Central Bank Simulator · Elyas Zenoz</title>
-<meta name="description" content="Run a central bank for six years. Set interest rates, read the board, and keep inflation near 2% through shocks. Three models, four scenarios.">
+<meta name="description" content="Run a central bank for six years. Set interest rates, test your decision against four models of how people think, and keep inflation near 2%.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Elyas Zenoz">
 <meta property="og:title" content="Central Bank Simulator · Elyas Zenoz">
-<meta property="og:description" content="Run a central bank for six years. Set interest rates, read the board, and keep inflation near 2% through shocks. Three models, four scenarios.">
+<meta property="og:description" content="Run a central bank for six years. Set interest rates, test your decision against four models of how people think, and keep inflation near 2%.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://elyas.zenoz.de/simulator.html">
 <meta property="og:url" content="https://elyas.zenoz.de/simulator.html">
@@ -21,10 +21,10 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=2026-12-13">
-<script src="assets/site.js?v=2026-12-13" defer></script>
-<script src="assets/sim-model.js?v=2026-12-13" defer></script>
-<script src="assets/sim-ui.js?v=2026-12-13" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=2026-12-22">
+<script src="assets/site.js?v=2026-12-22" defer></script>
+<script src="assets/sim-model.js?v=2026-12-22" defer></script>
+<script src="assets/sim-ui.js?v=2026-12-22" defer></script>
 </head>
 <body class="page-wide">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -57,8 +57,8 @@
           <span class="status status-live">Playable</span>
         </div>
         <h1>Central Bank Simulator</h1>
-        <p class="lede">Run a central bank for six years. Each quarter you set the policy rate, listen to your board and watch the economy react. Keep inflation close to 2% without pushing the country into recession.</p>
-        <p class="hero-links"><a href="#how">How to play</a><a href="simulator-models.html">Model notes and equations</a></p>
+        <p class="lede">Run a central bank for six years. Each quarter you set the policy rate, check it against rival models of how people think and watch the economy react. Keep inflation close to 2% without pushing the country into recession.</p>
+        <p class="hero-links"><button type="button" class="btn-link" id="quick">Quick start</button><a href="#how">How to play</a><a href="simulator-models.html">Model notes and equations</a></p>
       </section>
 
       <section class="sim" id="sim" aria-label="Simulator">
@@ -66,17 +66,32 @@
         <!-- ============ Setup ============ -->
         <div id="setup" class="setup">
           <div class="setup-main">
+            <div class="challenge" id="challenge" hidden>
+              <p id="challenge-text"></p>
+              <button type="button" class="btn-primary" id="challenge-go">Take it on</button>
+            </div>
             <fieldset class="choices">
-              <legend><span class="step-no">1</span> Choose a model</legend>
+              <legend><span class="step-no">1</span> Choose an economy</legend>
               <div class="choice-grid" id="setup-models"></div>
             </fieldset>
             <fieldset class="choices">
-              <legend><span class="step-no">2</span> Choose a scenario</legend>
+              <legend><span class="step-no">2</span> Choose how people think</legend>
+              <div class="choice-grid" id="setup-beliefs"></div>
+            </fieldset>
+            <fieldset class="choices">
+              <legend><span class="step-no">3</span> Choose a scenario</legend>
               <div class="choice-grid choice-grid-2" id="setup-scenarios"></div>
             </fieldset>
             <div class="setup-go">
               <button type="button" class="btn-primary btn-lg" id="start">Start your term</button>
+              <button type="button" class="btn-ghost btn-lg" id="surprise">Surprise me</button>
               <p class="small muted" id="setup-best"></p>
+            </div>
+            <div class="code-load">
+              <label class="small muted" for="code-in">Have a game code?</label>
+              <input type="text" id="code-in" placeholder="STA-2C-1Z9K3F" autocomplete="off" spellcheck="false" maxlength="16">
+              <button type="button" class="btn-link" id="code-go">Load it</button>
+              <span class="small code-err" id="code-err" role="alert" hidden>That code is not valid.</span>
             </div>
           </div>
           <aside class="howto" aria-labelledby="howto-title">
@@ -84,9 +99,10 @@
             <ol class="howto-steps">
               <li><strong>Read the news.</strong> Each quarter opens with a briefing. Shocks hit the economy the same quarter.</li>
               <li><strong>Check the dashboard.</strong> Inflation should sit in the 1–3% band. The output gap shows whether the economy runs hot or cold.</li>
-              <li><strong>Hear your board, if you want.</strong> Your chief economist, a hawk and a dove each recommend a move. Their advice starts hidden so you can decide on your own first. Open it with <em>Show advice</em> and take a recommendation with <em>Use this</em>, or make your own call.</li>
-              <li><strong>Set your policy.</strong> The dashed lines show the staff projection for your proposed rate, so you can see the likely effect before you commit.</li>
-              <li><strong>Announce.</strong> The quarter plays out with a little random noise. After 24 quarters you get a grade and a comparison with an autopilot.</li>
+              <li><strong>Move the slider.</strong> The dashed lines on the charts follow your hand and show where the staff expect the economy to go.</li>
+              <li><strong>Ask the models.</strong> Four views of how the public thinks each give a forecast for the same decision. Your board has opinions too, hidden until you ask.</li>
+              <li><strong>Announce.</strong> The quarter plays out with a little random noise. After 24 quarters you get a grade, next to three rules that faced the same shocks.</li>
+              <li><strong>Or let it run.</strong> Hand the job to a rule, press <em>Auto-run</em> and watch. Take back control whenever you like.</li>
             </ol>
           </aside>
         </div>
@@ -102,8 +118,12 @@
               <span class="kpi-label">Mandate</span>
               <span>Inflation 2% ± 1</span>
             </div>
+            <div class="sim-mandate">
+              <span class="kpi-label">Score so far</span>
+              <span id="score-v">—</span>
+            </div>
             <div class="sim-cred">
-              <span class="kpi-label">Credibility</span>
+              <span class="kpi-label" id="cred-label">Credibility</span>
               <div class="meter" role="presentation"><span id="cred-bar"></span></div>
               <span class="sim-cred-val" id="cred-v">55%</span>
             </div>
@@ -113,6 +133,7 @@
 
           <p class="result" id="result" hidden><span class="result-q" id="result-q"></span> <span id="result-text"></span></p>
 
+          <p class="strike" id="strike" role="alert" hidden><strong>Parliament is losing patience.</strong> One more quarter this far off course and you are out.</p>
           <article class="news" id="news" aria-live="polite">
             <span class="news-tag" id="news-tag"></span>
             <h2 class="news-head" id="news-head"></h2>
@@ -125,6 +146,14 @@
             <div class="sim-left">
               <div id="play" class="play">
                 <div class="decision">
+                  <div class="desk-top">
+                    <h3 class="board-title">Policy desk</h3>
+                    <div class="segmented" role="group" aria-label="Who decides">
+                      <button type="button" data-pilot="you" aria-pressed="true">You</button>
+                      <button type="button" data-pilot="taylor" aria-pressed="false">Taylor rule</button>
+                      <button type="button" data-pilot="ngdp" aria-pressed="false">NGDP rule</button>
+                    </div>
+                  </div>
                   <div class="control">
                     <span class="kpi-label" id="rate-label">Policy rate</span>
                     <div class="stepper" role="group" aria-labelledby="rate-label">
@@ -132,6 +161,12 @@
                       <div class="d-readout" aria-live="polite"><span class="d-rate" id="d-rate"></span><span class="d-change" id="d-change"></span></div>
                       <button type="button" class="step-btn" id="d-up" aria-label="Raise the rate by 25 basis points">+25 bp</button>
                     </div>
+                    <div class="slider">
+                      <div class="s-neutral" id="s-neutral"><span id="s-neutral-v"></span></div>
+                      <input type="range" id="d-slider" min="0" max="5" step="0.25" aria-label="Policy rate">
+                      <div class="scale-labels"><span id="s-lo"></span><span id="s-hi"></span></div>
+                    </div>
+                    <p class="stance" id="d-stance"></p>
                   </div>
 
                   <div id="tk" class="toolkit" hidden>
@@ -146,7 +181,7 @@
                     </div>
                     <div class="control-row">
                       <div class="control">
-                        <span class="kpi-label" id="qe-label">Bond purchases (QE)</span>
+                        <span class="kpi-label" id="qe-label">QE, % of GDP</span>
                         <div class="stepper stepper-sm" role="group" aria-labelledby="qe-label">
                           <button type="button" class="step-btn" id="d-qe-down" aria-label="Sell bonds worth 5% of GDP">−5</button>
                           <div class="d-readout"><span class="d-val" id="d-qe"></span><span class="d-change" id="d-qe-ch"></span></div>
@@ -154,7 +189,7 @@
                         </div>
                       </div>
                       <div class="control">
-                        <span class="kpi-label" id="ccyb-label">Bank capital buffer</span>
+                        <span class="kpi-label" id="ccyb-label">Capital buffer</span>
                         <div class="stepper stepper-sm" role="group" aria-labelledby="ccyb-label">
                           <button type="button" class="step-btn" id="d-ccyb-down" aria-label="Lower the buffer by half a point">−0.5</button>
                           <div class="d-readout"><span class="d-val" id="d-ccyb"></span><span class="d-change" id="d-ccyb-ch"></span></div>
@@ -174,7 +209,22 @@
                     <button type="button" class="btn-ghost" id="d-reset">Reset</button>
                     <button type="button" class="btn-primary" id="d-go">Announce decision</button>
                   </div>
-                  <p class="control-note">Rate moves are capped at 100 bp a quarter and the rate cannot go below zero.<span id="tk-note" hidden> Bond holdings change by at most 5% of GDP a quarter, and the buffer rises by at most 0.5 points a quarter.</span> The arrow keys also move the rate.</p>
+                  <div class="transport">
+                    <button type="button" class="btn-ghost" id="auto" aria-pressed="false">▶ Auto-run</button>
+                    <button type="button" class="btn-ghost" id="fast" aria-pressed="false">Fast</button>
+                    <span class="control-note" id="auto-note" aria-live="polite"></span>
+                  </div>
+                  <p class="control-note">Rate moves are capped at 100 bp a quarter and the rate cannot go below zero.<span id="tk-note" hidden> Bond holdings change by at most 5% of GDP a quarter, and the buffer rises by at most 0.5 points a quarter.</span> Keyboard: arrow keys move the rate, space announces.</p>
+                </div>
+
+                <div class="board" role="group" aria-labelledby="desk-title">
+                  <h3 class="board-title" id="desk-title">Model desk</h3>
+                  <p class="board-hint small muted" id="desk-hint"></p>
+                  <div class="desk">
+                    <div class="desk-head" aria-hidden="true"><span>How people think</span><span>Inflation in a year</span><span>Average miss</span></div>
+                    <div id="desk-rows"></div>
+                  </div>
+                  <p class="control-note">Average miss: how far each model has been off on inflation so far, in percentage points, once the news is accounted for.</p>
                 </div>
 
                 <div class="board" aria-labelledby="board-title">
@@ -185,6 +235,12 @@
                   <p class="board-hint small muted" id="board-hint">Advice is hidden so you can make your own call first. Open it whenever you want a second opinion.</p>
                   <div id="board-list" class="board-list" hidden></div>
                 </div>
+
+                <details class="log">
+                  <summary>Stir things up: government measures</summary>
+                  <p class="control-note gov-note">Not your lever, but you can see how you would cope. Each works once per term. The rules you are compared with face them too.</p>
+                  <div id="gov-list" class="gov-list"></div>
+                </details>
               </div>
 
               <div id="end" class="end" hidden>
@@ -196,10 +252,17 @@
                   </div>
                 </div>
                 <p id="e-text"></p>
+                <p class="result" id="e-target" hidden></p>
+                <div class="mystery" id="e-mystery" hidden>
+                  <h3 id="e-mystery-head"></h3>
+                  <p class="small" id="e-mystery-text"></p>
+                </div>
                 <div class="vs">
-                  <span class="kpi-label">You vs a Taylor-rule autopilot</span>
+                  <span class="kpi-label">You against three rules, same shocks</span>
                   <div class="vs-row"><span>You</span><div class="bar"><span id="vs-you" class="bar-you"></span></div><strong id="vs-you-v"></strong></div>
-                  <div class="vs-row"><span>Autopilot</span><div class="bar"><span id="vs-auto" class="bar-auto"></span></div><strong id="vs-auto-v"></strong></div>
+                  <div class="vs-row"><span>Taylor rule</span><div class="bar"><span id="vs-taylor" class="bar-auto"></span></div><strong id="vs-taylor-v"></strong></div>
+                  <div class="vs-row"><span>NGDP rule</span><div class="bar"><span id="vs-ngdp" class="bar-auto"></span></div><strong id="vs-ngdp-v"></strong></div>
+                  <div class="vs-row"><span>Never move</span><div class="bar"><span id="vs-hold" class="bar-auto"></span></div><strong id="vs-hold-v"></strong></div>
                   <p class="small" id="vs-text"></p>
                 </div>
                 <div class="vs">
@@ -212,7 +275,7 @@
                 <div class="decision-actions">
                   <button type="button" class="btn-ghost" id="e-replay">Replay same shocks</button>
                   <button type="button" class="btn-ghost" id="e-setup">Change setup</button>
-                  <button type="button" class="btn-ghost" id="e-copy">Copy result</button>
+                  <button type="button" class="btn-ghost" id="e-copy">Copy challenge</button>
                   <button type="button" class="btn-primary" id="e-again">New term</button>
                 </div>
                 <p class="small copy-fallback" id="copy-fallback" hidden></p>
@@ -220,10 +283,35 @@
             </div>
 
             <div class="sim-right">
+              <div class="view-bar">
+                <div class="segmented" role="group" aria-label="Charts">
+                  <button type="button" data-view="dash" aria-pressed="true">Dashboard</button>
+                  <button type="button" data-view="map" aria-pressed="false">Policy map</button>
+                  <button type="button" data-view="levels" aria-pressed="false">Levels</button>
+                </div>
+                <div class="compare" role="group" aria-label="Compare with">
+                  <span class="kpi-label">Compare with</span>
+                  <button type="button" class="chip" id="cmp-taylor" aria-pressed="false"><span class="chip-line alt-taylor"></span>Taylor rule <b id="cmp-taylor-v"></b></button>
+                  <button type="button" class="chip" id="cmp-ngdp" aria-pressed="false"><span class="chip-line alt-ngdp"></span>NGDP rule <b id="cmp-ngdp-v"></b></button>
+                  <button type="button" class="chip" id="cmp-hold" aria-pressed="false"><span class="chip-line alt-hold"></span>Never move <b id="cmp-hold-v"></b></button>
+                </div>
+                <p class="control-note" id="cmp-note"></p>
+              </div>
               <div class="charts" id="charts"></div>
+              <figure class="chart" id="map-wrap" hidden>
+                <figcaption><strong>Policy map</strong><span class="muted"> · steer the dot into the rings: 2% inflation, no output gap</span></figcaption>
+                <svg id="map" role="img" aria-label="Inflation against the output gap, quarter by quarter"></svg>
+              </figure>
+              <p class="small" id="buys" hidden></p>
               <p class="chart-legend small muted"><span class="lg lg-solid"></span>What happened <span class="lg lg-dash"></span>Staff projection <span class="lg lg-event"></span>News <span class="lg lg-crisis"></span>Crisis</p>
               <p class="small proj-note" id="proj-note"></p>
             </div>
+          </div>
+
+          <div class="share-row">
+            <span class="small muted">Game code</span> <code id="code"></code>
+            <button type="button" class="btn-link" id="code-copy">Copy link to this economy</button>
+            <span class="small copy-fallback" id="code-fallback" hidden></span>
           </div>
 
           <details class="log">
@@ -249,13 +337,29 @@
           <dt>Bond purchases</dt><dd>Full toolkit only. Buying government bonds (QE) lowers long-term interest rates. It is most useful when the policy rate is stuck at zero, but it also feeds credit growth.</dd>
           <dt>Capital buffer</dt><dd>Full toolkit only. Banks must hold extra capital in good times. This slows credit booms a little and softens the blow if a crisis hits. Release it when a crisis starts.</dd>
         </dl>
+        <h3>How people think</h3>
+        <p>What people expect decides how hard your job is. The game has four versions, and you can combine each with any economy.</p>
+        <dl class="kv">
+          <dt>Full trust</dt><dd>Nearly everyone expects 2%, whatever you do. The forgiving textbook case.</dd>
+          <dt>Credibility</dt><dd>Trust grows slowly while you hit the target and drains when you miss it.</dd>
+          <dt>Rival forecasts</dt><dd>One camp believes in the target, the other follows the trend. People join whichever camp has been right lately, so the mood can flip.</dd>
+          <dt>Long memory</dt><dd>People hardly revise their long-run view, until a run of big misses makes them rethink it quickly.</dd>
+          <dt>Mystery</dt><dd>One of the four at random, hidden until the end. The model desk keeps a track record of each. Use it to work out who you are dealing with.</dd>
+        </dl>
+        <h3>Rules, comparisons and codes</h3>
+        <dl class="kv">
+          <dt>Taylor rule</dt><dd>Reacts to this quarter's inflation and output gap. The benchmark for your grade.</dd>
+          <dt>NGDP rule</dt><dd>Tries to keep nominal GDP on a path that grows 4% a year, and makes up part of past misses. See it on the Levels tab.</dd>
+          <dt>Compare with</dt><dd>After a year, replay your term under either rule, or with no moves at all, on exactly the same shocks. The gap is policy, not luck.</dd>
+          <dt>Game code</dt><dd>Every economy has a code. Send the link and someone else faces the same shocks.</dd>
+        </dl>
         <h3>Tips</h3>
         <ul class="tips">
           <li>Policy works with a lag. If you wait until inflation is back at 2% to stop tightening, you will overshoot.</li>
           <li>Credibility is your most valuable asset. When people trust the target, inflation is easier to control.</li>
           <li>Move the rate and watch the dashed projection lines before you announce. They show where the staff expect the economy to go.</li>
           <li>Large swings in the rate cost points too. Smooth, predictable policy scores better.</li>
-          <li>The chief economist follows a simple Taylor rule. It is a solid baseline, and good judgement can beat it.</li>
+          <li>The Taylor rule is a solid baseline, and good judgement can beat it. It never looks ahead at the news you have just read.</li>
         </ul>
         <h3>Scoring</h3>
         <p>Each quarter adds a loss: the squared distance of inflation from 2%, plus half the squared output gap, plus a quarter of the squared rate change. Your points come from the average loss and are calibrated so that the Taylor-rule autopilot scores about 72 in every setup. Two quarters of runaway inflation, deflation below −2.5% or an output gap below −6% end your term early. The <a href="simulator-models.html">model notes</a> explain the full equations.</p>
