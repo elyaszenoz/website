@@ -16,19 +16,20 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Elyas Zenoz. Economics student in Berlin.">
-<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12131f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=2026-12-22">
-<script src="assets/site.js?v=2026-12-22" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=2026-12-23">
+<script src="assets/site.js?v=2026-12-23" defer></script>
+<script src="assets/plates.js?v=2026-12-23" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="wordmark" href="index.html">Elyas Zenoz</a>
+    <a class="wordmark" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2338c7" d="M0 0h12v12H0z"/><path fill="#f3b9bb" d="M12 0h12v12H12z"/><path fill="#d5361f" d="M0 12h12v12H0z"/><path fill="#15172a" d="M12 12h12v12H12z"/></svg>Elyas Zenoz</a>
     <div class="header-right">
     <nav class="nav" aria-label="Main">
       <a href="index.html" aria-current="page">About</a>
@@ -39,69 +40,98 @@
     </div>
   </div>
 </header>
-<main id="main">
-  <div class="wrap">
-    <div class="stack-lg">
-      <section class="stack hero">
-        <svg class="motif desk-only" viewBox="0 0 220 160" aria-hidden="true">
-          <path class="axis" d="M20 10 V140 H210"/>
-          <path class="guide" d="M20 80 H117.5 V140"/>
-          <path class="curve" d="M30 35 L205 125"/>
-          <path class="curve" d="M30 125 L205 35"/>
-          <circle class="eq" cx="117.5" cy="80" r="3"/>
-          <text x="10" y="16">i</text><text x="204" y="154">Y</text><text x="196" y="118">IS</text><text x="192" y="52">LM</text>
-        </svg>
-        <p class="eyebrow">Economics student</p>
-        <h1>Elyas Zenoz</h1>
-        <p class="lede">I am an economics student interested in monetary theory, fiscal and public economics, game theory and the economics of war. This site is my public CV and the place where I collect small projects and things I do.</p>
-        <p>I study economics at Freie Universität Berlin, including an exchange semester at The Chinese University of Hong Kong. Since 2022 I have led the office of the Landesastenkonferenz Berlin, which represents more than 200,000 students in Berlin.</p>
+<main id="main" style="padding-bottom:0">
+  <div class="opening">
+    <div class="intro">
+      <h1>Elyas Zenoz</h1>
+      <p class="role">Economics student</p>
+      <p class="lede">I am an economics student interested in monetary theory, fiscal and public economics, game theory and the economics of war. This site is my public CV and the place where I collect small projects and things I do.</p>
+      <p>I study economics at Freie Universität Berlin, including an exchange semester at The Chinese University of Hong Kong. Since 2022 I have led the office of the Landesastenkonferenz Berlin, which represents more than 200,000 students in Berlin.</p>
+    </div>
+    <div class="plates">
+      <section class="plate p-money" data-plate="money">
+        <h2>Monetary theory</h2>
+        <svg viewBox="0 0 320 215" aria-hidden="true"></svg>
+        <p class="say" aria-live="polite"></p>
+        <label>Money supply <input type="range" min="-60" max="60" step="2" value="40"></label>
       </section>
-
-      <section class="section">
-        <div class="section-head">
-          <h2>Current work</h2>
-          <a href="projects.html">All projects</a>
-        </div>
-      <ul class="entries">
-        <li class="entry">
-          <span class="when">2026</span>
-          <a class="project-link stack" style="gap:.5rem" href="simulator.html">
-            <div class="section-head" style="gap:.75rem">
-              <h3>Central Bank Simulator <span class="arrow" aria-hidden="true">&rarr;</span></h3>
-              <span class="status status-live">Playable</span>
-            </div>
-            <p class="muted">A browser game. Run a central bank for six years, test each decision against four models of how people think, and see how simple policy rules would have done on the same shocks.</p>
-          </a>
-        </li>
-        <li class="entry">
-          <span class="when">2026</span>
-          <a class="project-link stack" style="gap:.5rem" href="hawkish-dovish.html">
-            <div class="section-head" style="gap:.75rem">
-              <h3>Hawkish–Dovish Detector <span class="arrow" aria-hidden="true">&rarr;</span></h3>
-              <span class="status">In progress</span>
-            </div>
-            <p class="muted">A tool that reads central bank communication and places it on a scale from dovish to hawkish.</p>
-          </a>
-        </li>
-      </ul>
+      <section class="plate p-tax" data-plate="tax">
+        <h2>Public economics</h2>
+        <svg viewBox="0 0 320 215" aria-hidden="true"></svg>
+        <p class="say" aria-live="polite"></p>
+        <label>Tax <input type="range" min="0" max="90" step="1" value="40"></label>
       </section>
-
-      <section class="section">
-        <h2>Contact</h2>
-        <p>The easiest way to reach me is by email. My full background is on the <a href="cv.html">CV page</a>.</p>
-        <div class="contact">
-          <a class="contact-mail" href="mailto:elyaszenoz@gmail.com">elyaszenoz@gmail.com</a>
-          <button class="copy" type="button" data-copy="elyaszenoz@gmail.com">Copy</button>
-          <a class="contact-alt" href="https://www.linkedin.com/in/elyaszenoz/">LinkedIn &rarr;</a>
+      <section class="plate p-game">
+        <h2>Game theory</h2>
+        <div class="matrix" role="group" aria-label="Prisoner's dilemma, payoffs for you and your rival">
+          <span aria-hidden="true"></span><span>Rival cooperates</span><span>Rival defects</span>
+          <span>You<br>cooperate</span><button type="button" aria-pressed="true" aria-label="You cooperate, your rival cooperates: 3, 3" data-say="Best for you both together, but each of you would gain by defecting: 5 beats 3.">3, 3</button><button type="button" aria-pressed="false" aria-label="You cooperate, your rival defects: 0, 5" data-say="You would rather defect too: 1 beats 0.">0, 5</button>
+          <span>You<br>defect</span><button type="button" aria-pressed="false" aria-label="You defect, your rival cooperates: 5, 0" data-say="Your rival would rather defect too: 1 beats 0.">5, 0</button><button type="button" aria-pressed="false" aria-label="You both defect: 1, 1" data-say="Nobody gains by switching alone. This is the Nash equilibrium, and it is worse for both.">1, 1</button>
         </div>
+        <p class="say" id="game-say" aria-live="polite">Best for you both together, but each of you would gain by defecting: 5 beats 3.</p>
+      </section>
+      <section class="plate p-war" data-plate="war">
+        <h2>Economics of war</h2>
+        <svg viewBox="0 0 320 215" aria-hidden="true"></svg>
+        <p class="say" aria-live="polite"></p>
+        <label>Guns <input type="range" min="0" max="95" step="1" value="60"></label>
       </section>
     </div>
   </div>
+  <div class="wrap">
+    <section class="section current">
+      <div class="section-head">
+        <h2>Current work</h2>
+        <a href="projects.html">All projects</a>
+      </div>
+      <ul class="works works-home">
+        <li>
+          <a class="work" href="simulator.html">
+            <div class="art art-sim"><svg viewBox="0 0 640 400" role="img" aria-label="Inflation in one simulated term. With the rate never moved, inflation climbs to 12%. Under the Taylor rule it returns to about 2%.">
+              <path fill="#fff" opacity=".16" d="M-400 274H1040V324H-400z"/>
+              <path fill="none" stroke="#f8cfd0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M40 314L63 308L87 286L110 266L134 233L157 230L180 224L204 190L227 190L251 188L274 184L297 185L321 174L344 156L368 142L391 111L414 75L438 45"/>
+              <path fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M40 314L63 309L87 289L110 275L134 250L157 260L180 270L204 253L227 274L251 288L274 295L297 306L321 300L344 293L368 301L391 292L414 292L438 298L461 277L485 274L508 287L531 300L555 293L578 293L602 294"/>
+              <circle cx="438" cy="45" r="10" fill="#d5361f" stroke="#fff" stroke-width="3"/>
+              <text x="458" y="46">Never move:</text><text class="l2" x="458" y="68">12%, dismissed</text>
+              <text x="602" y="260" text-anchor="end">Taylor rule: 2%</text>
+              <text x="40" y="44">Inflation, same shocks</text>
+            </svg></div>
+            <div class="work-text">
+              <h3>Central Bank Simulator</h3>
+              <p class="meta"><b>Playable</b>, 2026</p>
+              <p>A browser game. Run a central bank for six years, test each decision against four models of how people think, and see how simple policy rules would have done on the same shocks.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="work" href="hawkish-dovish.html">
+            <div class="art art-scale" aria-hidden="true"><i style="background:#2338c7"></i><i style="background:#5266ce"></i><i style="background:#878cd2"></i><i style="background:#beaed3"></i><i style="background:#f8cfd0"></i><i style="background:#f3ada6"></i><i style="background:#eb897c"></i><i style="background:#e16452"></i><i style="background:#d5361f"></i><b>Dovish</b><b>Hawkish</b></div>
+            <div class="work-text">
+              <h3>Hawkish–Dovish Detector</h3>
+              <p class="meta"><b>In progress</b>, 2026</p>
+              <p>A tool that reads central bank communication and places it on a scale from dovish to hawkish.</p>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+  <section class="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>The easiest way to reach me is by email. My full background is on the <a href="cv.html">CV page</a>.</p>
+      <div class="contact-row">
+        <a class="contact-mail" href="mailto:elyaszenoz@gmail.com">elyaszenoz@gmail.com</a>
+        <button class="copy" type="button" data-copy="elyaszenoz@gmail.com">Copy</button>
+        <a href="https://www.linkedin.com/in/elyaszenoz/">LinkedIn</a>
+      </div>
+    </div>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
     <span class="footer-left"><span>&copy; 2026 Elyas Zenoz</span><span class="footnote">Berlin · <i>ceteris paribus</i></span></span>
-    <span class="footer-links"><a href="mailto:elyaszenoz@gmail.com">elyaszenoz@gmail.com</a><a href="https://www.linkedin.com/in/elyaszenoz/">LinkedIn</a><a href="legal.html">Privacy</a></span>
+    <span class="footer-links"><a href="legal.html">Privacy</a></span>
   </div>
 </footer>
 </body>

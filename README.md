@@ -92,9 +92,10 @@ Each page is one HTML file. Open it in any text editor (the free VS Code shows t
 
 | What | File | Look for |
 | --- | --- | --- |
-| Introduction on the home page | `index.html` | `<section class="stack hero">` |
-| "Current work" list | `index.html` | `<ul class="entries">` |
-| Project list | `projects.html` | `<ul class="entries">` |
+| Introduction on the home page | `index.html` | `<div class="intro">` |
+| The four diagrams on the home page | `index.html` and `assets/plates.js` | one `<section class="plate …">` each; the drawing and the sentences are in `plates.js` |
+| "Current work" list | `index.html` | `<ul class="works works-home">` |
+| Project list | `projects.html` | `<ul class="works works-list">` |
 | CV entries | `cv.html` | one `<li class="cv-item">` per entry |
 | Detector page | `hawkish-dovish.html` | the sections inside `<main>` |
 | How to play, glossary | `simulator.html` | `id="how"` and `id="glossary"` |
@@ -102,7 +103,7 @@ Each page is one HTML file. Open it in any text editor (the free VS Code shows t
 | Email and LinkedIn | every page (footer), `index.html`, `cv.html` | search for the email address |
 | Browser tab title, search and link preview text | every page | `<title>`, `description` and the `og:` lines in `<head>` |
 
-When you change a file in `assets/` (CSS or JavaScript), also change the `?v=…` date after its name in every HTML page, for example `assets/style.css?v=2026-12-22`. Browsers keep old copies of these files for a while, and the new date makes them load the fresh one. Otherwise a visitor can get a new page with an old script, and new buttons may do nothing.
+When you change a file in `assets/` (CSS or JavaScript), also change the `?v=…` date after its name in every HTML page, for example `assets/style.css?v=2026-12-23`. Browsers keep old copies of these files for a while, and the new date makes them load the fresh one. Otherwise a visitor can get a new page with an old script, and new buttons may do nothing.
 
 ### Update the CV
 
@@ -118,14 +119,12 @@ Copy an existing `<li class="cv-item"> … </li>` block, paste it where the entr
 ### Add a project
 
 1. Copy `hawkish-dovish.html` to a new name such as `my-project.html` and change its title, description and text.
-2. In `projects.html`, copy one `<li class="entry">` block and change the link (`href`), the year, the name, the status and the one-line description.
+2. In `projects.html`, copy one `<li>` block inside `<ul class="works works-list">` and change the link (`href`), the picture, the name, the status, the year and the description. The picture is the `<div class="art …">`: an inline drawing, or simply `<div class="art"><img src="assets/my-picture.png" alt="…"></div>` with a picture of about 1280 × 800 px.
 3. To feature it on the home page as well, do the same in `index.html` under "Current work".
-
-Status labels: `<span class="status">In progress</span>` is grey. Add `status-live`, as in `<span class="status status-live">Live</span>`, for something people can already use.
 
 ### Colours and fonts
 
-All colours are variables at the top of `assets/style.css` (`--paper`, `--ink`, `--accent` and so on). They are defined once for light mode and twice for dark mode; keep the two dark blocks identical. The fonts are Newsreader for headings, Inter for text and JetBrains Mono for labels and numbers. They are stored in `assets/fonts/` together with their licence (SIL Open Font License).
+All colours are variables at the top of `assets/style.css`. Blue and red are the two ends of the dove–hawk scale and blush sits between them; `--blue`, `--blush`, `--red` and `--night` are the flat colour fields and stay the same in both themes. The others (`--paper`, `--ink`, `--accent` and so on) are defined once for light mode and twice for dark mode; keep the two dark blocks identical. The font is Schibsted Grotesk, with STIX Two Text for diagram labels and equations. Both are stored in `assets/fonts/` together with their licence (SIL Open Font License).
 
 ### What the site stores
 
@@ -179,6 +178,7 @@ robots.txt               Lets search engines index the site
 .nojekyll                Tells GitHub Pages to serve the files as they are
 assets/style.css         All styling
 assets/site.js           Light/dark toggle and copy buttons
+assets/plates.js         The four diagrams on the home page
 assets/sim-model.js      Simulator: the economics
 assets/sim-ui.js         Simulator: page logic and charts
 assets/fonts/            Self-hosted fonts and their licence
