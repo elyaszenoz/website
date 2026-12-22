@@ -39,7 +39,7 @@
   --step-1: 1.25rem;
   --step-2: 1.75rem;
   --measure: 44rem;
-  --wide: 80rem;
+  --wide: 104rem;
   --gutter: clamp(20px, 4vw, 56px);
   --bar: 4.25rem;
   color-scheme: light;
@@ -150,10 +150,16 @@ main { padding-bottom: clamp(4rem, 8vw, 7rem); }
 
 /* ---- Home: name and introduction beside four diagrams you can move ---- */
 .opening { display: grid; grid-template-columns: minmax(0, 1fr); }
-.intro { display: grid; align-content: center; gap: 1.25rem; padding: clamp(2rem, 5vw, 4rem) max(var(--gutter), env(safe-area-inset-right, 0px)) clamp(2.25rem, 5vw, 4rem) max(var(--gutter), env(safe-area-inset-left, 0px)); }
-.intro h1 { width: min-content; font-size: clamp(3.75rem, 8vw, 7rem); line-height: .88; letter-spacing: -0.05em; }
-.intro .role { font-size: var(--step-1); font-weight: 500; color: var(--accent); }
-.intro > p { max-width: 36rem; }
+.intro { display: grid; align-content: space-between; gap: 1.4rem; padding: clamp(2rem, 3.2vw, 4rem) max(var(--gutter), env(safe-area-inset-right, 0px)) clamp(2.25rem, 5vw, 4rem) max(var(--gutter), env(safe-area-inset-left, 0px)); }
+.intro h1 { width: min-content; font-size: clamp(4.25rem, min(9.2vw, 17.5vh), 11.5rem); line-height: .86; letter-spacing: -0.05em; }
+.name { display: grid; gap: 1.1rem; }
+.intro .role { font-size: clamp(1.25rem, 1.7vw, 1.75rem); font-weight: 500; color: var(--accent); }
+.intro > p { max-width: 38rem; }
+.now { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.now li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 1rem; align-items: center; padding-block: .75rem; border-bottom: 1px solid var(--rule); line-height: 1.4; }
+.now .logo { width: 2.75rem; height: 2.75rem; }
+.now b { font-weight: 600; }
+.plate .model { font-size: .9375rem; line-height: 1.35; opacity: .88; }
 .plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .plate { display: flex; flex-direction: column; gap: .5rem; min-width: 0; padding: clamp(1rem, 1.7vw, 1.6rem); background: var(--bg); color: var(--fg); }
 .plate h2 { font-size: 1.125rem; letter-spacing: -0.01em; }
@@ -647,9 +653,9 @@ table.data tbody th { font-weight: 600; white-space: nowrap; }
 
 /* ---- Desktop: section headings move into a left column ---- */
 @media (min-width: 1024px) {
-  .section:has(> h2) { grid-template-columns: 14rem minmax(0, 1fr); column-gap: 4rem; align-items: start; }
+  .section:has(> h2) { grid-template-columns: clamp(11rem, 19vw, 21rem) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 4rem); align-items: start; }
   .section:has(> h2) > * { grid-column: 2; }
-  .section:has(> h2) > h2 { grid-column: 1; grid-row: 1; line-height: 1.2; }
+  .section:has(> h2) > h2 { grid-column: 1; grid-row: 1; line-height: 1.1; font-size: clamp(1.75rem, 2.4vw, 2.5rem); position: sticky; top: calc(var(--bar) + 1.5rem); }
   .section > .eyebrow:first-child { grid-row: 1; }
   .section > p, .section > ul:not(.cv-list, .works), .section > ol, .cv-item ul.points, .kv dd { max-width: var(--measure); }
   .cv-list > :first-child { border-top: 0; padding-top: 0; }

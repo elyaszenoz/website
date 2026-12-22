@@ -217,7 +217,7 @@
     cg: {
       label: 'Credit gap', value: function (s) { return sgn(s.cg) + ' pp'; },
       note: function (s) { return s.cg > 4 ? 'Credit boom' : s.cg < -2 ? 'Credit crunch' : 'Normal credit growth'; },
-      state: function (s) { return s.cg > 6 ? 'bad' : s.cg > 4 ? 'warn' : 'ok'; }
+      state: function (s) { return s.cg > 6 ? 'bad' : s.cg > 4 || s.cg < -2 ? 'warn' : 'ok'; }
     },
     risk: {
       label: 'Crisis risk', value: function (s) { return pct(100 * S.crisisRisk(s.cg)); },
