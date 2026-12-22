@@ -102,6 +102,8 @@ Each page is one HTML file. Open it in any text editor (the free VS Code shows t
 | Email and LinkedIn | every page (footer), `index.html`, `cv.html` | search for the email address |
 | Browser tab title, search and link preview text | every page | `<title>`, `description` and the `og:` lines in `<head>` |
 
+When you change a file in `assets/` (CSS or JavaScript), also change the `?v=…` date after its name in every HTML page, for example `assets/style.css?v=2026-12-22`. Browsers keep old copies of these files for a while, and the new date makes them load the fresh one. Otherwise a visitor can get a new page with an old script, and new buttons may do nothing.
+
 ### Update the CV
 
 Copy an existing `<li class="cv-item"> … </li>` block, paste it where the entry belongs and change:
@@ -127,7 +129,7 @@ All colours are variables at the top of `assets/style.css` (`--paper`, `--ink`, 
 
 ### What the site stores
 
-The light/dark button remembers the visitor's choice in their own browser (`localStorage`). The simulator remembers the last setup and the best score for each level and scenario the same way. Nothing is sent anywhere.
+The light/dark button remembers the visitor's choice in their own browser (`localStorage`). The simulator remembers the last setup and the best score for each combination the same way. Nothing is sent anywhere.
 
 ---
 
@@ -138,10 +140,14 @@ The light/dark button remembers the visitor's choice in their own browser (`loca
 | `simulator.html` | The page: setup screen, game screen, how to play and glossary |
 | `simulator-models.html` | Model notes with every equation, the scoring rule and the simulation results |
 | `assets/sim-model.js` | The economics. Pure functions with no page code, so it also runs in Node |
-| `assets/sim-ui.js` | Everything on screen: setup cards, charts, news, the board and the end-of-term report |
+| `assets/sim-ui.js` | Everything on screen: setup cards, the policy desk, charts, model desk, auto-run, news, the board and the end-of-term report |
 
 **Where to change things in `sim-model.js`:**
 
+- `BELIEFS` and `learn()`: the four models of how people form expectations. Each has a row in `SCALE`.
+- `STRATEGIES`: the rules that can run the bank and that the player is compared with.
+- `GOV`: the government measures the player can switch on.
+- `encode()` and `decode()`: game codes such as `STA-2C-1Z9K3F` (scenario, economy and expectations, seed). A link like `simulator.html#STA-2C-1Z9K3F~74` opens that economy with 74 points to beat. A new scenario needs a three-letter code here. Changing an equation or an event changes what old codes play like.
 - `SCENARIOS`: the starting point of each scenario, its scripted news and how many random events it gets. A new entry appears on the setup screen automatically; it also needs a row in `SCALE` (see below).
 - `EVENTS`: the news events. `demand` and `supply` are shocks in percentage points, and `decay` is the share of the shock that is still there the next quarter.
 - `step()`: the equations of the model. `simulator-models.html` explains each one; if you change a coefficient, update that page too.
@@ -154,7 +160,7 @@ The light/dark button remembers the visitor's choice in their own browser (`loca
 node tools/calibrate.js
 ```
 
-It plays 400 terms of every scenario and level with four fixed strategies (autopilot, always hawk, always dove, never move) and prints the same table that appears under "Simulation results" on the model notes page. It also suggests `SCALE` values that put the autopilot's median at 72 points. If the autopilot's median has moved more than about two points away from 72, copy the suggested values into `SCALE`. Then update the results table on `simulator-models.html`.
+It plays 400 terms of every combination with five fixed strategies (Taylor rule, nominal GDP rule, always hawk, always dove, never move), which takes about half a minute, and prints the tables that appear under "Simulation results" on the model notes page. It also suggests `SCALE` values that put the autopilot's median at 72 points. If the autopilot's median has moved more than about two points away from 72, copy the suggested values into `SCALE`. Then update the results tables on `simulator-models.html`.
 
 ---
 
