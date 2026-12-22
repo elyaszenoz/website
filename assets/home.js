@@ -1,7 +1,7 @@
 // The opening of the home page. The page itself is laid out in its final form (index.html and
 // style.css). At the top of the page this script gathers the pieces into two small overviews,
-// Projects and CV; the first scroll lets them separate and fall into place, once. After that the
-// page stays open, so scrolling back up shows all of it. Without JavaScript, or for
+// Projects and CV; the visitor's own scrolling makes them separate and fall into place. Once they
+// have all landed the page stays open, so scrolling back up shows it to its very top. Without JavaScript, or for
 // visitors who prefer less motion, the final layout is simply there.
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -9,7 +9,7 @@
   var endnote = root.querySelector('.endnote'), frames = columns.map(function (c) {
     var f = document.createElement('div'); f.className = 'frame'; c.insertBefore(f, c.firstChild); return f;
   });
-  var pieces = [], now = 0, open = false, last = 0, SECONDS = 1.3;
+  var pieces = [], length = 1, now = 0, open = false, running = false, last = 0;
 
   // Where each piece is in the final layout, and where it sits in the overview.
   function measure() {
@@ -72,26 +72,31 @@
     endnote.style.setProperty('--e', now);
     root.classList.toggle('gathered', now < 0.98); root.classList.toggle('falling', now > 0 && now < 1);
   }
+  function target() {
+    if (scrollY >= length) open = true; // from here on nothing gathers again
+    return open ? 1 : clamp(scrollY / length);
+  }
   function frame(time) {
-    now = Math.min(1, now + Math.min(100, time - last) / 1000 / SECONDS); last = time;
+    var goal = target(), passed = Math.min(50, time - last || 16); last = time;
+    now += (goal - now) * (1 - Math.exp(-passed / 110)); // trails the scroll a little, like something with weight
+    if (Math.abs(goal - now) < 0.001) { now = goal; running = false; }
     place();
-    if (now < 1) requestAnimationFrame(frame);
+    if (running) requestAnimationFrame(frame);
   }
-  function start() {
-    if (open || scrollY < 8) return;
-    open = true; last = performance.now(); requestAnimationFrame(frame);
-  }
+  function wake() { if (!running && target() !== now) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
   function reset() {
     measure();
-    // a page that is already scrolled, or that fits the window whole, is shown open
-    if (!open && (scrollY > 8 || document.documentElement.scrollHeight <= innerHeight + 8)) { open = true; now = 1; }
+    var room = document.documentElement.scrollHeight - innerHeight;
+    if (room < 80) open = true; // the whole page fits the window, so there is nothing to scroll
+    length = Math.max(1, Math.min(Math.max(480, innerHeight * 0.6), room - 2));
+    if (!running) now = target();
     place();
   }
 
   reset();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(reset);
   addEventListener('load', reset);
-  addEventListener('scroll', start, { passive: true });
+  addEventListener('scroll', wake, { passive: true });
   var width = innerWidth, tall = innerHeight, wait;
   addEventListener('resize', function () {
     if (innerWidth === width && Math.abs(innerHeight - tall) < 120) return; // phone address bar
