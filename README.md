@@ -92,8 +92,8 @@ Each page is one HTML file. Open it in any text editor (the free VS Code shows t
 
 | What | File | Look for |
 | --- | --- | --- |
-| Introduction and the three current entries on the home page | `index.html` | `<div class="intro">` |
-| The four diagrams on the home page | `index.html` and `assets/plates.js` | one `<section class="plate …">` each; the drawing and the sentences are in `plates.js` |
+| Introduction and the three current entries on the home page | `index.html` | `<section class="about"` |
+| The opening and the line under it | `index.html` | `<section class="opening">`; the moving lines are drawn by `assets/flow.js` |
 | "Current work" list | `index.html` | `<ul class="works works-home">` |
 | Project list | `projects.html` | `<ul class="works works-list">` |
 | CV entries | `cv.html` | one `<li class="cv-item">` per entry |
@@ -124,7 +124,11 @@ Copy an existing `<li class="cv-item"> … </li>` block, paste it where the entr
 
 ### Colours and fonts
 
-All colours are variables at the top of `assets/style.css`. Blue and red are the two ends of the dove–hawk scale and blush sits between them; `--blue`, `--blush`, `--red` and `--night` are the flat colour fields and stay the same in both themes. The others (`--paper`, `--ink`, `--accent` and so on) are defined once for light mode and twice for dark mode; keep the two dark blocks identical. The font is Schibsted Grotesk, with STIX Two Text for diagram labels and equations. Both are stored in `assets/fonts/` together with their licence (SIL Open Font License).
+All colours are variables at the top of `assets/style.css`, defined once for light mode and twice for dark mode; keep the two dark blocks identical. `--glass`, `--rim` and `--lift` make the glass surfaces (class `glass`), `--flow-…` and `--glow-…` colour the lines in the background. In browsers based on Chromium, elements with the class `lens` also bend what is behind them; other browsers show plain frosted glass. The font is Schibsted Grotesk, with STIX Two Text for equations. Both are stored in `assets/fonts/` together with their licence (SIL Open Font License).
+
+### The lines in the background
+
+`assets/flow.js` draws the phase portrait of a small textbook model: output gap from left to right, inflation from bottom to top, with the target in the centre. Demand is `y' = 0.9y − 0.35(r − r*)`, prices are `p' = p + 0.35y'`, and the Taylor rule sets `r − r* = 0.5p + 0.5y`. Every line starts away from target and spirals back to it. If you change a coefficient, check that the lines still end at the target and keep the sentence on the home page true. The lines move only on the home page and stand still for visitors who ask their device for less motion.
 
 ### What the site stores
 
@@ -178,7 +182,7 @@ robots.txt               Lets search engines index the site
 .nojekyll                Tells GitHub Pages to serve the files as they are
 assets/style.css         All styling
 assets/site.js           Light/dark toggle and copy buttons
-assets/plates.js         The four diagrams on the home page
+assets/flow.js           The lines in the background and the glass effect
 assets/sim-model.js      Simulator: the economics
 assets/sim-ui.js         Simulator: page logic and charts
 assets/fonts/            Self-hosted fonts and their licence
