@@ -143,7 +143,6 @@
     $('game').hidden = false;
     $('end').hidden = true;
     $('play').hidden = false;
-    $('result').hidden = true;
     $('log-body').innerHTML = '';
     $('tk').hidden = !game.model.toolkit;
     $('tk-note').hidden = !game.model.toolkit;
@@ -157,7 +156,7 @@
     buildKpis();
     buildDesk();
     buildCharts();
-    render();
+    fit();
     bringIntoView($('game'));
   }
 
@@ -221,7 +220,7 @@
     },
     risk: {
       label: 'Crisis risk', value: function (s) { return pct(100 * S.crisisRisk(s.cg)); },
-      note: function () { return 'Chance of a crisis next quarter'; },
+      note: function () { return 'Chance next quarter'; },
       state: function (s) { var r = S.crisisRisk(s.cg); return r > 0.06 ? 'bad' : r > 0.025 ? 'warn' : 'ok'; }
     }
   };
@@ -539,12 +538,12 @@
 
   // ------------------------------------------------------------ news & result
   function renderNews() {
-    var s = game, ev = s.over ? null : s.events[s.t], tag, head, detail, kind = '';
+    var s = game, ev = s.over ? null : s.events[s.t], also = [], tag, head, detail, kind = '';
     if (s.crisisNext && !s.over) {
       tag = 'Financial crisis'; kind = 'crisis';
       head = 'A financial crisis breaks out as overextended lenders fail';
-      detail = 'Credit collapses and demand falls sharply this quarter.' + (s.crisisBuffer > 0 ? ' Your capital buffer of ' + s.crisisBuffer.toFixed(1) + '% absorbs part of the losses. Releasing it now helps banks keep lending.' : ' Banks had no extra capital buffer to absorb the losses.');
-      if (ev) detail += ' Also this quarter: ' + ev.headline.toLowerCase() + '.';
+      detail = 'Credit collapses and demand falls. ' + (s.crisisBuffer > 0 ? 'Your ' + s.crisisBuffer.toFixed(1) + '% buffer absorbs some losses; release it to keep banks lending.' : 'Banks had no extra capital buffer to absorb losses.');
+      if (ev) also.push(ev.headline);
     } else if (ev) {
       tag = 'Breaking'; kind = 'event'; head = ev.headline; detail = ev.detail + ' It hits the economy this quarter.';
     } else if (s.t === 0) {
@@ -556,8 +555,10 @@
     }
     var gov = s.over ? [] : S.GOV.filter(function (g) { return (s.gov[s.t] || []).indexOf(g.id) >= 0; });
     if (gov.length && !kind) { tag = 'Government'; kind = 'event'; head = gov[0].headline; detail = gov[0].detail + ' It hits the economy this quarter.'; gov = gov.slice(1); }
-    if (gov.length) detail += ' Also this quarter: ' + gov.map(function (g) { return g.headline.charAt(0).toLowerCase() + g.headline.slice(1); }).join('; ') + '.';
-    $('strike').hidden = !s.strikes || s.over;
+    also = also.concat(gov.map(function (g) { return g.headline; }));
+    if (also.length) detail = 'Also this quarter: ' + also.join('; ') + '.'; // instead of the detail, so the box keeps its size
+    $('strike').hidden = !s.strikes || s.over; $('result-now').hidden = !$('strike').hidden;
+    text($('result-news'), head + '.');
     $('news').setAttribute('data-kind', kind);
     text($('news-tag'), tag); text($('news-head'), head); text($('news-detail'), detail);
   }
@@ -572,14 +573,58 @@
     return s.pi > 2 ? 'Inflation is still above target' : 'Inflation is still below target';
   }
   function renderResult(rec) {
-    if (!rec) { $('result').hidden = true; return; }
-    $('result').hidden = false;
-    var move = Math.abs(rec.di) < 1e-9 ? 'You held at ' + rate(rec.i) : 'You ' + (rec.di > 0 ? 'raised' : 'cut') + ' to ' + rate(rec.i) + ' (' + bp(rec.di) + ')';
-    var bits = [move + '. Inflation came in at ' + pct(rec.pi) + ', the output gap at ' + sgn(rec.y) + '%.'];
-    if (rec.broke) bits.push('You went against last quarter\'s guidance, and credibility took a hit.');
-    text($('result-text'), bits.join(' '));
+    if (!rec) { text($('result-q'), S.quarterLabel(0)); text($('result-text'), 'Set the rate, then announce your decision.'); return; }
+    var move = Math.abs(rec.di) < 1e-9 ? 'You held at ' + rate(rec.i) : 'You ' + (rec.di > 0 ? 'raised' : 'cut') + ' to ' + rate(rec.i);
     text($('result-q'), S.quarterLabel(rec.t));
+    text($('result-text'), move + (rec.broke ? ', breaking your guidance' : '') + '. Inflation ' + pct(rec.pi) + ', output gap ' + sgn(rec.y) + '%.');
   }
+
+  // ------------------------------------------------------------ steady boxes
+  // Texts change every quarter. Each box gets the height of the longest text it can show,
+  // so nothing below it moves. Runs at the start of a term and when the window changes.
+  function tallest(box, variants) {
+    box.style.minHeight = '';
+    var h = 0;
+    variants.forEach(function (show) { show(); h = Math.max(h, box.getBoundingClientRect().height); });
+    box.style.minHeight = Math.ceil(h) + 'px';
+  }
+  function reserve() {
+    var M = game.model, long = [], moods = ['Inflation is running hot and patience is wearing thin', 'A quiet quarter. The economy is close to balance'];
+    function news(head, detail) { return function () { text($('news-tag'), 'Markets'); text($('news-head'), head); text($('news-detail'), detail); }; }
+    var items = S.EVENTS.concat(S.GOV).filter(function (e) { return !e.models || e.models.indexOf(M.id) >= 0; });
+    long = items.map(function (e) { return news(e.headline, e.detail + ' It hits the economy this quarter.'); });
+    moods.forEach(function (m) { long.push(news(m, 'Expected inflation: −0.0%. Neutral real rate (r*): about −0.0%.')); });
+    long.push(news(game.scenario.name, game.scenario.blurb));
+    var heads = items.map(function (e) { return e.headline; }).sort(function (a, b) { return b.length - a.length; });
+    if (M.toolkit) {
+      moods.push('A financial crisis breaks out as overextended lenders fail');
+      long.push(news(moods[2], 'Credit collapses and demand falls. Your 2.5% buffer absorbs some losses; release it to keep banks lending.'));
+    }
+    long.push(news(M.toolkit ? moods[2] : heads[0], 'Also this quarter: ' + heads[1] + '.'));
+    tallest($('news'), long);
+
+    var said = 'You raised to 10.00%' + (M.toolkit ? ', breaking your guidance' : '') + '. Inflation −0.0%, output gap −0.0%.';
+    text($('result-q'), '2028 Q4');
+    tallest($('result'), moods.concat(heads).map(function (h) {
+      return function () { $('strike').hidden = true; $('result-now').hidden = false; text($('result-text'), said); text($('result-news'), h + '.'); };
+    }).concat(function () { $('strike').hidden = false; $('result-now').hidden = true; }));
+
+    tallest($('d-stance'), ['above neutral. This slows spending hard.', 'below neutral. This boosts spending hard.'].map(function (t) {
+      return function () { text($('d-stance'), 'Real rate −0.0%, 0.0 points ' + t); };
+    }));
+    if (M.toolkit) tallest($('d-fg-note'), ['Last quarter you signalled low rates. Raising now would break that promise.', 'Guidance moves expectations straight away. Next quarter you must not move against it.'].map(function (t) {
+      return function () { text($('d-fg-note'), t); };
+    }));
+    tallest($('m-label').parentNode, [function () { text($('m-label'), 'Slightly hawkish'); }]);
+    tallest($('cmp-note'), [function () { text($('cmp-note'), 'Same shocks, different decisions. The number is each rule\'s score so far; yours is 100.'); }]);
+    // indicators: the note may take one more line in some quarters, so every note keeps the room of its longest text
+    var notes = { pi: ['Inside 1–3% band'], y: ['Unemployment 0.0%', 'Spare capacity'], i: ['Real rate −0.0%', 'Last move +100 bp', 'Held last quarter'], rr: ['Roughly neutral · r* ≈ −0.0%'], e: ['Near baseline 100', 'Stronger currency'], cg: ['Normal credit growth'] };
+    kpiKeys(M).forEach(function (k) {
+      var n = $('kpi-' + k + '-n');
+      if (notes[k]) tallest(n, notes[k].map(function (t) { return function () { text(n, t); }; }));
+    });
+  }
+  function fit() { reserve(); render(); measureBoard(); renderBoard(); }
 
   // ------------------------------------------------------------ decision
   // Markets judge a decision against what they expected (the chief economist's
@@ -674,12 +719,25 @@
     return 'The economy is near balance. There is no need for drama.';
   }
   // Advice starts hidden so players decide on their own first.
+  var room = null; // heights that fit the longest recommendation and the longest reason
+  function measureBoard() {
+    var probe = document.querySelector('#board-list .advisor'); room = null;
+    if (!probe || !probe.offsetHeight) return;
+    var rec = probe.querySelector('.advisor-rec'), why = probe.querySelector('.advisor-why');
+    text(rec, 'Raise to 10.00% (+100 bp)' + (game.model.toolkit ? ', buy 5% of GDP in bonds, release the buffer to 0.0%, signal low rates' : ''));
+    room = { rec: rec.offsetHeight + 'px', staff: 0, other: 0 };
+    text(why, 'The rule gives −0.00%: neutral rate −0.0% plus inflation −0.0%, plus half the inflation and output gaps. Rates cannot go below zero' + (game.model.toolkit ? ', so I would use bond purchases and guidance.' : '.'));
+    room.staff = why.offsetHeight + 'px';
+    text(why, 'Inflation at 10.0% is the problem. If we hesitate, expectations drift and the cure gets more painful.');
+    room.other = why.offsetHeight + 'px';
+  }
   function setBoard(open) {
     var t = $('board-toggle');
     t.setAttribute('aria-expanded', open ? 'true' : 'false');
     text(t, open ? 'Hide advice' : 'Show advice');
     $('board-list').hidden = !open;
     $('board-hint').hidden = open;
+    if (open && game) { measureBoard(); renderBoard(); }
   }
   function renderBoard() {
     var wrap = $('board-list'); wrap.innerHTML = '';
@@ -690,8 +748,8 @@
       head.appendChild(make('span', 'advisor-role', PEOPLE[who].role));
       head.appendChild(make('span', 'advisor-view', PEOPLE[who].view));
       card.appendChild(head);
-      card.appendChild(make('p', 'advisor-rec', describe(p)));
-      card.appendChild(make('p', 'advisor-why', reason(who, p)));
+      var rec = card.appendChild(make('p', 'advisor-rec', describe(p))), why = card.appendChild(make('p', 'advisor-why', reason(who, p)));
+      if (room) { rec.style.minHeight = room.rec; why.style.minHeight = who === 'staff' ? room.staff : room.other; }
       var b = make('button', 'btn-link', 'Use this'); b.type = 'button';
       b.setAttribute('aria-label', 'Use the ' + PEOPLE[who].view.split(' ·')[0].toLowerCase() + ' recommendation');
       b.addEventListener('click', function () { mine(); prop = { i: p.i, qe: p.qe, ccyb: p.ccyb, fg: p.fg }; renderDecision(); $('d-go').focus(); });
@@ -731,9 +789,12 @@
     prop = { i: game.i, qe: game.qe, ccyb: game.ccyb, fg: 0 };
     addLog(rec);
     lockGov();
+    var button = $('d-go'), before = button.getBoundingClientRect().top;
     render();
+    // The page stays where the player left it; only the report at the end of a term comes into view.
+    if (game.over) bringIntoView($('end'));
+    else window.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: 'instant' });
     play(running && fast ? 150 : 420);
-    if (!running) bringIntoView($('game'));
     flash($('result')); flash($('news'));
   }
 
@@ -860,6 +921,6 @@
       if (e.key === ' ') announce(); else nudge('i', e.key === 'ArrowUp' ? 0.25 : -0.25);
       e.preventDefault();
     });
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (game && !$('game').hidden) drawCharts(); }, 150); });
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (!game || $('game').hidden) return; if (game.over) drawCharts(); else fit(); }, 150); });
   });
 })();

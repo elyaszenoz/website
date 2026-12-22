@@ -92,9 +92,8 @@ Each page is one HTML file. Open it in any text editor (the free VS Code shows t
 
 | What | File | Look for |
 | --- | --- | --- |
-| Introduction and the three current entries on the home page | `index.html` | `<section class="about"` |
-| The opening and the line under it | `index.html` | `<section class="opening">`; the moving lines are drawn by `assets/flow.js` |
-| "Current work" list | `index.html` | `<ul class="works works-home">` |
+| Name and introduction on the home page | `index.html` | `<section class="opening">` |
+| Projects and CV entries on the home page | `index.html` | `<section class="column"` |
 | Project list | `projects.html` | `<ul class="works works-list">` |
 | CV entries | `cv.html` | one `<li class="cv-item">` per entry |
 | Detector page | `hawkish-dovish.html` | the sections inside `<main>` |
@@ -103,7 +102,7 @@ Each page is one HTML file. Open it in any text editor (the free VS Code shows t
 | Email and LinkedIn | every page (footer), `index.html`, `cv.html` | search for the email address |
 | Browser tab title, search and link preview text | every page | `<title>`, `description` and the `og:` lines in `<head>` |
 
-When you change a file in `assets/` (CSS or JavaScript), also change the `?v=…` date after its name in every HTML page, for example `assets/style.css?v=2026-12-23b`. Browsers keep old copies of these files for a while, and the new date makes them load the fresh one. Otherwise a visitor can get a new page with an old script, and new buttons may do nothing.
+When you change a file in `assets/` (CSS or JavaScript), also change the `?v=…` date after its name in every HTML page, for example `assets/style.css?v=2026-12-23d`. Browsers keep old copies of these files for a while, and the new date makes them load the fresh one. Otherwise a visitor can get a new page with an old script, and new buttons may do nothing.
 
 ### Update the CV
 
@@ -120,15 +119,19 @@ Copy an existing `<li class="cv-item"> … </li>` block, paste it where the entr
 
 1. Copy `hawkish-dovish.html` to a new name such as `my-project.html` and change its title, description and text.
 2. In `projects.html`, copy one `<li>` block inside `<ul class="works works-list">` and change the link (`href`), the picture, the name, the status, the year and the description. The picture is the `<div class="art …">`: an inline drawing, or simply `<div class="art"><img src="assets/my-picture.png" alt="…"></div>` with a picture of about 1280 × 800 px.
-3. To feature it on the home page as well, do the same in `index.html` under "Current work".
+3. To feature it on the home page as well, do the same in `index.html` under "Projects".
 
 ### Colours and fonts
 
-All colours are variables at the top of `assets/style.css`, defined once for light mode and twice for dark mode; keep the two dark blocks identical. `--glass`, `--rim` and `--lift` make the glass surfaces (class `glass`), `--flow-…` and `--glow-…` colour the lines in the background. In browsers based on Chromium, elements with the class `lens` also bend what is behind them; other browsers show plain frosted glass. The font is Schibsted Grotesk, with STIX Two Text for equations. Both are stored in `assets/fonts/` together with their licence (SIL Open Font License).
+All colours are variables at the top of `assets/style.css`, defined once for light mode and twice for dark mode; keep the two dark blocks identical. `--glass`, `--rim` and `--lift` make the glass surfaces (class `glass`), `--flow-…` and `--glow-…` colour the lines in the background. The font is Schibsted Grotesk, with STIX Two Text for equations. Both are stored in `assets/fonts/` together with their licence (SIL Open Font License).
 
-### The lines in the background
+### Movement
 
-`assets/flow.js` draws the phase portrait of a small textbook model: output gap from left to right, inflation from bottom to top, with the target in the centre. Demand is `y' = 0.9y − 0.35(r − r*)`, prices are `p' = p + 0.35y'`, and the Taylor rule sets `r − r* = 0.5p + 0.5y`. Every line starts away from target and spirals back to it. If you change a coefficient, check that the lines still end at the target and keep the sentence on the home page true. The lines move only on the home page and stand still for visitors who ask their device for less motion.
+`assets/flow.js` draws the lines at the top of every page. They are decoration: a sheet of lines that drifts slowly and gives way like water under the pointer or a finger. They move only on the home page.
+
+`assets/home.js` gathers the project and CV entries of the home page into two small overviews when the page is at the top. On scrolling, the entries separate and fall into place. The page is always written in its final layout, so you edit only `index.html`; the script measures the entries and works out the rest. An entry you add there also appears in the overview, so keep the list short enough to fit on one screen.
+
+Visitors who ask their device for less motion see still lines and the final layout.
 
 ### What the site stores
 
@@ -182,7 +185,8 @@ robots.txt               Lets search engines index the site
 .nojekyll                Tells GitHub Pages to serve the files as they are
 assets/style.css         All styling
 assets/site.js           Light/dark toggle and copy buttons
-assets/flow.js           The lines in the background and the glass effect
+assets/flow.js           The lines at the top of every page
+assets/home.js           The home page opening that falls into place on scrolling
 assets/sim-model.js      Simulator: the economics
 assets/sim-ui.js         Simulator: page logic and charts
 assets/fonts/            Self-hosted fonts and their licence

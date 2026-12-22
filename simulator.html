@@ -15,26 +15,25 @@
 <meta property="og:image" content="https://elyas.zenoz.de/assets/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Elyas Zenoz. Economics student in Berlin.">
+<meta property="og:image:alt" content="Elyas Zenoz. Economics student in Berlin: small projects and CV.">
 <meta name="theme-color" content="#fafafc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#090b13" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=2026-12-23c">
-<script src="assets/site.js?v=2026-12-23c" defer></script>
-<script src="assets/flow.js?v=2026-12-23c" defer></script>
-<script src="assets/sim-model.js?v=2026-12-23c" defer></script>
-<script src="assets/sim-ui.js?v=2026-12-23c" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=2026-12-23d">
+<script src="assets/site.js?v=2026-12-23d" defer></script>
+<script src="assets/flow.js?v=2026-12-23d" defer></script>
+<script src="assets/sim-model.js?v=2026-12-23d" defer></script>
+<script src="assets/sim-ui.js?v=2026-12-23d" defer></script>
 </head>
 <body class="page-wide">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap glass lens">
+  <div class="wrap">
     <a class="wordmark" href="index.html">Elyas Zenoz</a>
     <div class="header-right">
     <nav class="nav" aria-label="Main">
-      <a href="index.html">About</a>
       <a href="projects.html" aria-current="page">Projects</a>
       <a href="cv.html">CV</a>
     </nav>
@@ -122,9 +121,6 @@
           </div>
           <div class="progress" aria-hidden="true"><span id="q-bar"></span></div>
 
-          <p class="result" id="result" hidden><span class="result-q" id="result-q"></span> <span id="result-text"></span></p>
-
-          <p class="strike" id="strike" role="alert" hidden><strong>Parliament is losing patience.</strong> One more quarter this far off course and you are out.</p>
           <article class="news" id="news" aria-live="polite">
             <span class="news-tag" id="news-tag"></span>
             <h2 class="news-head" id="news-head"></h2>
@@ -144,6 +140,11 @@
                       <button type="button" data-pilot="taylor" aria-pressed="false">Taylor rule</button>
                       <button type="button" data-pilot="ngdp" aria-pressed="false">NGDP rule</button>
                     </div>
+                  </div>
+                  <div class="result" id="result">
+                    <p><b id="result-q"></b> <span id="result-text"></span></p>
+                    <p id="result-now"><b>Now</b> <span id="result-news"></span></p>
+                    <p id="strike" role="alert" hidden><b>Parliament is losing patience.</b> One more quarter this far off course and you are out.</p>
                   </div>
                   <div class="control">
                     <span class="kpi-label" id="rate-label">Policy rate</span>

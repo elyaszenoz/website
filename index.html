@@ -15,24 +15,24 @@
 <meta property="og:image" content="https://elyas.zenoz.de/assets/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Elyas Zenoz. Economics student in Berlin.">
+<meta property="og:image:alt" content="Elyas Zenoz. Economics student in Berlin: small projects and CV.">
 <meta name="theme-color" content="#fafafc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#090b13" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=2026-12-23c">
-<script src="assets/site.js?v=2026-12-23c" defer></script>
-<script src="assets/flow.js?v=2026-12-23c" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=2026-12-23d">
+<script src="assets/site.js?v=2026-12-23d" defer></script>
+<script src="assets/flow.js?v=2026-12-23d" defer></script>
+<script src="assets/home.js?v=2026-12-23d" defer></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap glass lens">
+  <div class="wrap">
     <a class="wordmark" href="index.html">Elyas Zenoz</a>
     <div class="header-right">
     <nav class="nav" aria-label="Main">
-      <a href="index.html" aria-current="page">About</a>
       <a href="projects.html">Projects</a>
       <a href="cv.html">CV</a>
     </nav>
@@ -41,31 +41,16 @@
   </div>
 </header>
 <main id="main" style="padding-bottom:0">
-  <section class="opening">
-    <div class="opening-text">
-      <h1>Elyas Zenoz</h1>
-      <p class="role">Economics student in Berlin</p>
-      <p class="opening-links"><a class="pill glass lens" data-blur="1" href="projects.html">Projects</a><a class="pill glass lens" data-blur="1" href="cv.html">CV</a></p>
-    </div>
-    <p class="model-note">The lines show inflation and output returning to target under a Taylor rule, in a simple textbook model.</p>
-  </section>
   <div class="wrap">
-    <section class="about" aria-label="About">
-      <p class="lede">I am an economics student interested in monetary theory, fiscal and public economics, game theory and the economics of war. This site is my public CV and the place where I collect small projects and things I do.</p>
-      <ul class="now glass">
-        <li><span class="logo"><img src="assets/logos/fu.png" alt=""></span><span><b>B.Sc. Economics</b><span>Freie Universität Berlin, since 2024</span></span></li>
-        <li><span class="logo"><img src="assets/logos/cuhk.png" alt=""></span><span><b>Study abroad</b><span>The Chinese University of Hong Kong, 2025 to 2026</span></span></li>
-        <li><span class="logo"><img src="assets/logos/lak.png" alt=""></span><span><b>Head of Office</b><span>Landesastenkonferenz Berlin, since 2022. It represents more than 200,000 students.</span></span></li>
-      </ul>
+    <section class="opening">
+      <h1>Elyas Zenoz</h1>
+      <p class="lede">Economics student in Berlin. Here are my small projects and my CV.</p>
     </section>
-    <section class="section current">
-      <div class="section-head">
-        <h2>Current work</h2>
-        <a href="projects.html">All projects</a>
-      </div>
-      <ul class="works works-home">
-        <li>
-          <a class="work glass" href="simulator.html">
+    <div class="columns">
+      <section class="column" aria-labelledby="h-projects">
+        <div class="column-head"><h2 id="h-projects">Projects</h2><a class="btn-more" href="projects.html">See all projects</a></div>
+        <ul class="cards">
+          <li><a class="work card" href="simulator.html">
             <div class="art art-sim"><svg viewBox="0 0 640 400" role="img" aria-label="Inflation in one simulated term. With the rate never moved, inflation climbs to 12%. Under the Taylor rule it returns to about 2%.">
               <path fill="#8ea2ff" opacity=".16" d="M-400 274H1040V324H-400z"/>
               <path fill="none" stroke="#ff9b86" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M40 314L63 308L87 286L110 266L134 233L157 230L180 224L204 190L227 190L251 188L274 184L297 185L321 174L344 156L368 142L391 111L414 75L438 45"/>
@@ -77,33 +62,66 @@
               <text class="dim" x="40" y="44">Inflation, same shocks</text>
             </svg></div>
             <div class="work-text">
-              <h3>Central Bank Simulator</h3>
-              <p class="meta"><b>Playable</b>, 2026</p>
+              <div class="work-head"><h3>Central Bank Simulator</h3><p class="meta"><b>Playable</b>, 2026</p></div>
               <p>A browser game. Run a central bank for six years, test each decision against four models of how people think, and see how simple policy rules would have done on the same shocks.</p>
             </div>
-          </a>
-        </li>
-        <li>
-          <a class="work glass" href="hawkish-dovish.html">
+          </a></li>
+          <li><a class="work card" href="hawkish-dovish.html">
             <div class="art art-scale" aria-hidden="true"><span class="drop"></span><b>Dovish</b><b>Hawkish</b></div>
             <div class="work-text">
-              <h3>Hawkish–Dovish Detector</h3>
-              <p class="meta"><b>In progress</b>, 2026</p>
+              <div class="work-head"><h3>Hawkish–Dovish Detector</h3><p class="meta"><b>In progress</b>, 2026</p></div>
               <p>A tool that reads central bank communication and places it on a scale from dovish to hawkish.</p>
             </div>
-          </a>
-        </li>
-      </ul>
-    </section>
-    <section class="contact glass">
-      <h2>Contact</h2>
-      <p>The easiest way to reach me is by email. My full background is on the <a href="cv.html">CV page</a>.</p>
-      <div class="contact-row">
-        <a class="contact-mail" href="mailto:elyaszenoz@gmail.com">elyaszenoz@gmail.com</a>
-        <button class="copy" type="button" data-copy="elyaszenoz@gmail.com">Copy</button>
-        <a href="https://www.linkedin.com/in/elyaszenoz/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </section>
+          </a></li>
+          <li><a class="work card" href="https://konstruktor.zenoz.de/" target="_blank" rel="noopener">
+            <div class="art art-plan" aria-hidden="true"><svg viewBox="0 0 640 400">
+              <path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="square" d="M300 320H130V80h380v240H372M340 80v34M340 176v34M340 180h170M130 210h40M232 210h108M240 210v110M340 210v0M430 180v36M430 280v40"/>
+              <path fill="none" stroke="#a8b6ff" stroke-width="1.5" d="M340 114a62 62 0 0 1 62 62h-62M170 210a62 62 0 0 0 62 62v-62M300 320a72 72 0 0 1 72-72v72M430 216h64a64 64 0 0 1-64 64"/>
+              <path fill="none" stroke="#a8b6ff" stroke-width="1.5" d="M130 48h380M130 40v16M340 40v16M510 40v16M98 80v240M90 80h16M90 210h16M90 320h16"/>
+            </svg></div>
+            <div class="work-text">
+              <div class="work-head"><h3>Konstruktor</h3><p class="meta"><b>Prototype</b>, 2026</p></div>
+              <p>A prototype that tries out AI tools for construction, such as rough cost estimates and floor plans from phone scans. It runs on demo data.</p>
+            </div>
+          </a></li>
+        </ul>
+      </section>
+      <section class="column" aria-labelledby="h-cv">
+        <div class="column-head"><h2 id="h-cv">CV</h2><a class="btn-more" href="cv.html">See full CV</a></div>
+        <ul class="cards">
+          <li class="card">
+            <div class="cv-head"><span class="logo"><img src="assets/logos/fu.png" alt=""></span><span><b>B.Sc. Economics</b><span>Freie Universität Berlin</span></span><span class="when">2024 – present</span></div>
+            <p>Courses include Macroeconomics, Financial Crises and Monetary Systems, Mathematics and Statistics.</p>
+          </li>
+          <li class="card">
+            <div class="cv-head"><span class="logo"><img src="assets/logos/cuhk.png" alt=""></span><span><b>Study abroad, Economics</b><span>The Chinese University of Hong Kong</span></span><span class="when">2025 – 2026</span></div>
+            <p>Macroeconomics, Statistics, Public Finance and Business Environment of China.</p>
+          </li>
+          <li class="card">
+            <div class="cv-head"><span class="logo"><img src="assets/logos/tu.png" alt=""></span><span><b>Physics</b><span>Technische Universität Berlin</span></span><span class="when">2021 – 2024</span></div>
+            <p>Three semesters of project laboratory, with data analysis in Python. No degree taken.</p>
+          </li>
+          <li class="card">
+            <div class="cv-head"><span class="logo"><img src="assets/logos/lak.png" alt=""></span><span><b>Head of Office</b><span>Landesastenkonferenz Berlin</span></span><span class="when">2022 – present</span></div>
+            <p>Semester ticket negotiations as part of a team, plenary sessions and press work.</p>
+          </li>
+          <li class="card">
+            <div class="cv-head"><span class="logo logo-full"><img src="assets/logos/asta.png" alt=""></span><span><b>Officer for University Policy</b><span>AStA, Technische Universität Berlin</span></span><span class="when">2023 – 2025</span></div>
+            <p>Advice on higher education law and funding for student projects. Elected, voluntary position.</p>
+          </li>
+        </ul>
+        <div class="endnote">
+          <h2>Interests</h2>
+          <p>Monetary theory, fiscal and public economics, game theory and the economics of war.</p>
+          <h2>Contact</h2>
+          <div class="contact-row">
+            <a href="mailto:elyaszenoz@gmail.com">elyaszenoz@gmail.com</a>
+            <button class="copy" type="button" data-copy="elyaszenoz@gmail.com">Copy</button>
+            <a href="https://www.linkedin.com/in/elyaszenoz/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+    </div>
   </div>
 </main>
 <footer class="site-footer">
