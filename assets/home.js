@@ -5,9 +5,9 @@
 // visitors who prefer less motion, the final layout is simply there.
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var root = document.querySelector('.columns'), columns = [].slice.call(root.querySelectorAll('.column'));
-  var endnote = root.querySelector('.endnote'), frames = columns.map(function (c) {
-    var f = document.createElement('div'); f.className = 'frame'; c.insertBefore(f, c.firstChild); return f;
+  var root = document.querySelector('.columns'), written = [].slice.call(root.querySelectorAll('.column')), columns = written;
+  var endnote = root.querySelector('.endnote'), frames = written.map(function (c) {
+    var f = document.createElement('div'); f.className = 'frame'; c.insertBefore(f, c.firstChild); return c.frame = f;
   });
   var pieces = [], length = 1, now = 0, open = false, running = false, last = 0;
 
@@ -17,8 +17,9 @@
     frames.forEach(function (f) { f.style.transform = ''; });
     pieces = [];
     var small = innerWidth < 600, stacked = innerWidth < 860, pad = small ? 14 : 24;
-    var projectRow = small ? 58 : 105, cvRow = small ? 51 : 63, thumb = small ? 76 : Math.min(168, root.clientWidth * (stacked ? 0.24 : 0.13)), shrink = small ? 0.72 : 0.8;
-    var shift = 0; // on narrow screens the CV overview moves up to sit right below the projects
+    var projectRow = small ? 58 : 105, cvRow = small ? 51 : 63, thumb = small ? 76 : Math.min(168, root.clientWidth * (stacked ? 0.17 : 0.13)), shrink = small ? 0.72 : 0.8;
+    columns = stacked ? written.slice().reverse() : written; // on narrow screens the CV comes first (see .columns in style.css)
+    var shift = 0; // there, the second overview moves up to sit right below the first
     columns.forEach(function (column, c) {
       var box = column.getBoundingClientRect(), top = pad * 0.6, items = column.querySelectorAll('.cards > li');
       function add(el, x, y, scale, turn, art) {
@@ -40,12 +41,13 @@
         }
         y += art ? projectRow : cvRow;
       });
-      frames[c].style.height = y + pad * 0.5 + 'px';
-      frames[c].style.transform = 'translateY(' + shift + 'px)';
+      column.frame.style.height = y + pad * 0.5 + 'px';
+      column.frame.style.transform = 'translateY(' + shift + 'px)';
       if (stacked && !c) shift = box.top + y + pad * 0.5 + 12 - columns[1].getBoundingClientRect().top;
     });
     // The lowest piece falls first, so no piece runs into the next one.
-    var cards = [].slice.call(root.querySelectorAll('.cards > li'));
+    var cards = [];
+    columns.forEach(function (column) { cards = cards.concat([].slice.call(column.querySelectorAll('.cards > li'))); });
     pieces.forEach(function (p) {
       var list = stacked ? cards : cards.filter(function (li) { return columns[p.column].contains(li); });
       var li = p.el.closest('li') || columns[p.column].querySelector('.cards > li');
