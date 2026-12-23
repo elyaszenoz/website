@@ -141,6 +141,10 @@ main { padding-bottom: clamp(4rem, 8vw, 7rem); }
 .opening h1 { font-size: clamp(1.875rem, 3.2vw, 2.75rem); letter-spacing: -.03em; }
 .opening .lede { color: var(--muted); text-wrap: balance; }
 .columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem 1.5rem; padding-bottom: clamp(3rem, 6vw, 5rem); }
+/* Hidden until home.js has gathered the entries, so the final layout never flashes up first.
+   If the script does not arrive, they appear after two seconds. */
+.waiting .columns { visibility: hidden; animation: appear 0s 2s forwards; }
+@keyframes appear { to { visibility: visible; } }
 .column { position: relative; min-width: 0; }
 .column-head { display: flex; justify-content: space-between; align-items: center; min-height: 2.75rem; margin-bottom: 1rem; }
 .btn-more { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 8px; background: var(--fill); color: #fff; font-size: .9375rem; font-weight: 600; text-decoration: none; }
