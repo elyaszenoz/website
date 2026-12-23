@@ -102,7 +102,7 @@ Each page is one HTML file. Open it in any text editor (the free VS Code shows t
 | Email and LinkedIn | every page (footer), `index.html`, `cv.html` | search for the email address |
 | Browser tab title, search and link preview text | every page | `<title>`, `description` and the `og:` lines in `<head>` |
 
-When you change a file in `assets/` (CSS or JavaScript), also change the `?v=…` date after its name in every HTML page, for example `assets/style.css?v=2026-12-23g`. Browsers keep old copies of these files for a while, and the new date makes them load the fresh one. Otherwise a visitor can get a new page with an old script, and new buttons may do nothing.
+When you change a file in `assets/` (CSS or JavaScript), also change the `?v=…` date after its name in every HTML page, for example `assets/style.css?v=2026-12-23h`. Browsers keep old copies of these files for a while, and the new date makes them load the fresh one. Otherwise a visitor can get a new page with an old script, and new buttons may do nothing.
 
 ### Update the CV
 

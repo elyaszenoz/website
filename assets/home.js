@@ -9,7 +9,7 @@
   var endnote = root.querySelector('.endnote'), frames = written.map(function (c) {
     var f = document.createElement('div'); f.className = 'frame'; c.insertBefore(f, c.firstChild); return c.frame = f;
   });
-  var pieces = [], length = 1, now = 0, open = false, running = false, last = 0;
+  var pieces = [], length = 1, now = 0, open = false, running = false, loaded = false, last = 0;
 
   // Where each piece is in the final layout, and where it sits in the overview.
   function measure() {
@@ -85,7 +85,10 @@
     place();
     if (running) requestAnimationFrame(frame);
   }
-  function wake() { if (!running && target() !== now) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
+  function wake() {
+    if (!loaded) { now = target(); place(); return; } // the browser restores the scroll position after a refresh: no animation then
+    if (!running && target() !== now) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+  }
   function reset() {
     measure();
     var room = document.documentElement.scrollHeight - innerHeight;
@@ -96,8 +99,9 @@
   }
 
   reset();
+  document.documentElement.classList.remove('waiting');
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(reset);
-  addEventListener('load', reset);
+  addEventListener('load', function () { reset(); setTimeout(function () { loaded = true; }, 100); });
   addEventListener('scroll', wake, { passive: true });
   var width = innerWidth, tall = innerHeight, wait;
   addEventListener('resize', function () {
