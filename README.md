@@ -102,7 +102,7 @@ Each page is one HTML file. Open it in any text editor (the free VS Code shows t
 | Email and LinkedIn | every page (footer), `index.html`, `cv.html` | search for the email address |
 | Browser tab title, search and link preview text | every page | `<title>`, `description` and the `og:` lines in `<head>` |
 
-When you change a file in `assets/` (CSS or JavaScript), also change the `?v=…` date after its name in every HTML page, for example `assets/style.css?v=2026-12-23f`. Browsers keep old copies of these files for a while, and the new date makes them load the fresh one. Otherwise a visitor can get a new page with an old script, and new buttons may do nothing.
+When you change a file in `assets/` (CSS or JavaScript), also change the `?v=…` date after its name in every HTML page, for example `assets/style.css?v=2026-12-23g`. Browsers keep old copies of these files for a while, and the new date makes them load the fresh one. Otherwise a visitor can get a new page with an old script, and new buttons may do nothing.
 
 ### Update the CV
 
@@ -129,7 +129,7 @@ All colours are variables at the top of `assets/style.css`, defined once for lig
 
 `assets/flow.js` draws the lines at the top of every page. They are decoration: a sheet of lines that drifts slowly and gives way like water under the pointer or a finger. They move only on the home page.
 
-`assets/home.js` gathers the project and CV entries of the home page into two small overviews when the page is at the top. Scrolling makes the entries separate and fall into place; once they have all landed, the page stays open until it is loaded again. The page is always written in its final layout, so you edit only `index.html`; the script measures the entries and works out the rest. An entry you add there also appears in the overview, so keep the list short enough to fit on one screen.
+`assets/home.js` gathers the project and CV entries of the home page into two small overviews when the page is at the top. Scrolling makes the entries separate and fall into place; once they have all landed, the page stays open until it is loaded again. The page is always written in its final layout, so you edit only `index.html`; the script measures the entries and works out the rest. An entry you add there also appears in the overview, so keep the list short enough to fit on one screen. On phones the CV comes before the projects (`order` in the "Home" part of `style.css`).
 
 Visitors who ask their device for less motion see still lines and the final layout.
 
