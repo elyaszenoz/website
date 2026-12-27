@@ -1,0 +1,13 @@
+/* The contact form on konstruktor.html. */
+.contact { display: grid; gap: .45rem; max-width: var(--measure); padding: clamp(1.25rem, 3vw, 2rem); }
+.contact label { font-weight: 600; font-size: .9375rem; }
+.contact label:not(:first-child) { margin-top: .8rem; }
+.contact label span { color: var(--muted); font-weight: 400; }
+/* 1rem text keeps iPhones from zooming in on focus. */
+.contact input, .contact textarea { width: 100%; min-height: 2.75rem; padding: .65rem .85rem; border: 1px solid var(--muted); border-radius: 8px; background: var(--paper); color: var(--ink); font: 400 1rem/1.5 var(--font); }
+.contact textarea { min-height: 8rem; resize: vertical; }
+.contact ::placeholder { color: var(--muted); opacity: 1; }
+.contact :is(input, textarea):focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.contact-actions { margin-top: .9rem; }
+.contact .btn-more { border: 0; font-family: inherit; cursor: pointer; }
+.contact-done:not(:empty) { margin-top: .9rem; }
