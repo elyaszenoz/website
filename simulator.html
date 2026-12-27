@@ -21,11 +21,11 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=2026-12-23h">
-<script src="assets/site.js?v=2026-12-23h" defer></script>
-<script src="assets/flow.js?v=2026-12-23h" defer></script>
-<script src="assets/sim-model.js?v=2026-12-23h" defer></script>
-<script src="assets/sim-ui.js?v=2026-12-23h" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=2026-12-26">
+<script src="assets/site.js?v=2026-12-26" defer></script>
+<script src="assets/flow.js?v=2026-12-26" defer></script>
+<script src="assets/sim-model.js?v=2026-12-26" defer></script>
+<script src="assets/sim-ui.js?v=2026-12-26" defer></script>
 </head>
 <body class="page-wide">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -117,19 +117,28 @@
               <div class="meter" role="presentation"><span id="cred-bar"></span></div>
               <span class="sim-cred-val" id="cred-v">55%</span>
             </div>
-            <button type="button" class="btn-link" id="quit">Change setup</button>
+            <div class="sim-exit">
+              <button type="button" class="btn-link" id="help-open">Help</button>
+              <button type="button" class="btn-link" id="quit">Change setup</button>
+            </div>
           </div>
           <div class="progress" aria-hidden="true"><span id="q-bar"></span></div>
 
-          <article class="news" id="news" aria-live="polite">
-            <span class="news-tag" id="news-tag"></span>
-            <h2 class="news-head" id="news-head"></h2>
-            <p class="news-detail" id="news-detail"></p>
-          </article>
-
-          <div class="kpis" id="kpis"></div>
-
           <div class="sim-grid">
+            <div class="brief">
+              <div class="result" id="result">
+                <p><b id="result-q"></b> <span id="result-text"></span></p>
+                <p id="strike" role="alert" hidden><b>Parliament is losing patience.</b> One more quarter this far off course and you are out.</p>
+              </div>
+              <article class="news" id="news" aria-live="polite">
+                <span class="news-tag" id="news-tag"></span>
+                <h2 class="news-head" id="news-head"></h2>
+                <p class="news-detail" id="news-detail"></p>
+              </article>
+            </div>
+
+            <div class="kpis" id="kpis"></div>
+
             <div class="sim-left">
               <div id="play" class="play">
                 <div class="decision">
@@ -140,11 +149,6 @@
                       <button type="button" data-pilot="taylor" aria-pressed="false">Taylor rule</button>
                       <button type="button" data-pilot="ngdp" aria-pressed="false">NGDP rule</button>
                     </div>
-                  </div>
-                  <div class="result" id="result">
-                    <p><b id="result-q"></b> <span id="result-text"></span></p>
-                    <p id="result-now"><b>Now</b> <span id="result-news"></span></p>
-                    <p id="strike" role="alert" hidden><b>Parliament is losing patience.</b> One more quarter this far off course and you are out.</p>
                   </div>
                   <div class="control">
                     <span class="kpi-label" id="rate-label">Policy rate</span>
@@ -165,9 +169,9 @@
                     <div class="control">
                       <span class="kpi-label" id="fg-label">Forward guidance</span>
                       <div class="segmented" role="group" aria-labelledby="fg-label">
-                        <button type="button" data-fg="-1" aria-pressed="false">Signal low rates</button>
+                        <button type="button" data-fg="-1" aria-pressed="false">Low rates</button>
                         <button type="button" data-fg="0" aria-pressed="true">No signal</button>
-                        <button type="button" data-fg="1" aria-pressed="false">Signal hikes</button>
+                        <button type="button" data-fg="1" aria-pressed="false">Hikes</button>
                       </div>
                       <p class="control-note" id="d-fg-note"></p>
                     </div>
@@ -206,33 +210,8 @@
                     <button type="button" class="btn-ghost" id="fast" aria-pressed="false">Fast</button>
                     <span class="control-note" id="auto-note" aria-live="polite"></span>
                   </div>
-                  <p class="control-note">Rate moves are capped at 100 bp a quarter and the rate cannot go below zero.<span id="tk-note" hidden> Bond holdings change by at most 5% of GDP a quarter, and the buffer rises by at most 0.5 points a quarter.</span> Keyboard: arrow keys move the rate, space announces.</p>
                 </div>
 
-                <div class="board" role="group" aria-labelledby="desk-title">
-                  <h3 class="board-title" id="desk-title">Model desk</h3>
-                  <p class="board-hint small muted" id="desk-hint"></p>
-                  <div class="desk">
-                    <div class="desk-head" aria-hidden="true"><span>How people think</span><span>Inflation in a year</span><span>Average miss</span></div>
-                    <div id="desk-rows"></div>
-                  </div>
-                  <p class="control-note">Average miss: how far each model has been off on inflation so far, in percentage points, once the news is accounted for.</p>
-                </div>
-
-                <div class="board" aria-labelledby="board-title">
-                  <div class="board-head">
-                    <h3 class="board-title" id="board-title">Your board recommends</h3>
-                    <button type="button" class="btn-link board-toggle" id="board-toggle" aria-expanded="false" aria-controls="board-list">Show advice</button>
-                  </div>
-                  <p class="board-hint small muted" id="board-hint">Advice is hidden so you can make your own call first. Open it whenever you want a second opinion.</p>
-                  <div id="board-list" class="board-list" hidden></div>
-                </div>
-
-                <details class="log">
-                  <summary>Stir things up: government measures</summary>
-                  <p class="control-note gov-note">Not your lever, but you can see how you would cope. Each works once per term. The rules you are compared with face them too.</p>
-                  <div id="gov-list" class="gov-list"></div>
-                </details>
               </div>
 
               <div id="end" class="end" hidden>
@@ -278,14 +257,14 @@
               <div class="view-bar">
                 <div class="segmented" role="group" aria-label="Charts">
                   <button type="button" data-view="dash" aria-pressed="true">Dashboard</button>
-                  <button type="button" data-view="map" aria-pressed="false">Policy map</button>
+                  <button type="button" data-view="map" aria-pressed="false">Map</button>
                   <button type="button" data-view="levels" aria-pressed="false">Levels</button>
                 </div>
                 <div class="compare" role="group" aria-label="Compare with">
-                  <span class="kpi-label">Compare with</span>
-                  <button type="button" class="chip" id="cmp-taylor" aria-pressed="false"><span class="chip-line alt-taylor"></span>Taylor rule <b id="cmp-taylor-v"></b></button>
-                  <button type="button" class="chip" id="cmp-ngdp" aria-pressed="false"><span class="chip-line alt-ngdp"></span>NGDP rule <b id="cmp-ngdp-v"></b></button>
-                  <button type="button" class="chip" id="cmp-hold" aria-pressed="false"><span class="chip-line alt-hold"></span>Never move <b id="cmp-hold-v"></b></button>
+                  <span class="kpi-label">Compare</span>
+                  <button type="button" class="chip" id="cmp-taylor" aria-pressed="false"><span class="chip-line alt-taylor"></span>Taylor <b id="cmp-taylor-v"></b></button>
+                  <button type="button" class="chip" id="cmp-ngdp" aria-pressed="false"><span class="chip-line alt-ngdp"></span>NGDP <b id="cmp-ngdp-v"></b></button>
+                  <button type="button" class="chip" id="cmp-hold" aria-pressed="false"><span class="chip-line alt-hold"></span>No moves <b id="cmp-hold-v"></b></button>
                 </div>
                 <p class="control-note" id="cmp-note"></p>
               </div>
@@ -298,24 +277,55 @@
               <p class="chart-legend small muted"><span class="lg lg-solid"></span>What happened <span class="lg lg-dash"></span>Staff projection <span class="lg lg-event"></span>News <span class="lg lg-crisis"></span>Crisis</p>
               <p class="small proj-note" id="proj-note"></p>
             </div>
-          </div>
 
+            <div class="sim-side" id="side">
+              <div class="segmented side-tabs" role="group" aria-label="More information">
+                <button type="button" data-side="models" aria-pressed="true">Models</button>
+                <button type="button" data-side="board" aria-pressed="false">Board</button>
+                <button type="button" data-side="gov" aria-pressed="false">Shocks</button>
+                <button type="button" data-side="log" aria-pressed="false">Log</button>
+              </div>
+                <div class="board" id="side-models">
+                  <p class="board-hint small muted" id="desk-hint"></p>
+                  <div class="desk">
+                    <div class="desk-head" aria-hidden="true"><span>How people think</span><span>Inflation in a year</span><span>Average miss</span></div>
+                    <div id="desk-rows"></div>
+                  </div>
+                  <p class="control-note">Average miss: how far each model has been off on inflation so far, in percentage points, once the news is accounted for.</p>
+                </div>
+                <div class="board" id="side-board" hidden>
+                  <div class="board-head">
+                    <h3 class="board-title" id="board-title">Your board recommends</h3>
+                    <button type="button" class="btn-link board-toggle" id="board-toggle" aria-expanded="false" aria-controls="board-list">Show advice</button>
+                  </div>
+                  <p class="board-hint small muted" id="board-hint">Advice is hidden so you can make your own call first. Open it whenever you want a second opinion.</p>
+                  <div id="board-list" class="board-list" hidden></div>
+                </div>
+                <div class="board" id="side-gov" hidden>
+                  <p class="board-hint small muted">Government measures are not your lever, but you can see how you would cope. Each works once per term. The rules you are compared with face them too.</p>
+                  <div id="gov-list" class="gov-list"></div>
+                </div>
+                <div class="board log" id="side-log" hidden>
           <div class="share-row">
             <span class="small muted">Game code</span> <code id="code"></code>
             <button type="button" class="btn-link" id="code-copy">Copy link to this economy</button>
             <span class="small copy-fallback" id="code-fallback" hidden></span>
           </div>
-
-          <details class="log">
-            <summary>Decision log</summary>
             <div class="log-scroll">
               <table>
-                <thead><tr><th>Quarter</th><th>Rate</th><th>Move</th><th class="log-tk">QE</th><th class="log-tk">Buffer</th><th class="log-tk">Guidance</th><th>Inflation</th><th>Gap</th><th>News</th></tr></thead>
+                <thead><tr><th>Quarter</th><th>Rate</th><th class="log-more">Move</th><th class="log-more log-tk">QE</th><th class="log-more log-tk">Buffer</th><th class="log-more log-tk">Guidance</th><th>Inflation</th><th>Gap</th><th>News</th></tr></thead>
                 <tbody id="log-body"></tbody>
               </table>
             </div>
-          </details>
+                </div>
+            </div>
+          </div>
+
         </div>
+        <dialog class="help" id="help" aria-label="Help">
+          <div class="help-head"><strong>Help</strong><button type="button" class="btn-ghost" id="help-close">Close</button></div>
+          <div id="help-body"></div>
+        </dialog>
         <noscript><p class="small">The simulator needs JavaScript to run.</p></noscript>
       </section>
 
@@ -329,6 +339,7 @@
           <dt>Bond purchases</dt><dd>Full toolkit only. Buying government bonds (QE) lowers long-term interest rates. It is most useful when the policy rate is stuck at zero, but it also feeds credit growth.</dd>
           <dt>Capital buffer</dt><dd>Full toolkit only. Banks must hold extra capital in good times. This slows credit booms a little and softens the blow if a crisis hits. Release it when a crisis starts.</dd>
         </dl>
+        <p>The rate moves by at most 100 basis points a quarter and cannot go below zero. Bond holdings change by at most 5% of GDP a quarter, and the buffer rises by at most 0.5 points a quarter. On a keyboard, the arrow keys move the rate and the space bar announces your decision.</p>
         <h3>How people think</h3>
         <p>What people expect decides how hard your job is. The game has four versions, and you can combine each with any economy.</p>
         <dl class="kv">
@@ -345,6 +356,8 @@
           <dt>Compare with</dt><dd>After a year, replay your term under either rule, or with no moves at all, on exactly the same shocks. The gap is policy, not luck.</dd>
           <dt>Game code</dt><dd>Every economy has a code. Send the link and someone else faces the same shocks.</dd>
         </dl>
+        <h3>Reading the charts</h3>
+        <p>Solid lines are what happened, dashed lines are the staff projection for the rate you propose. Dotted vertical lines mark news, red ones a financial crisis. Point at a chart to read off a value.</p>
         <h3>Tips</h3>
         <ul class="tips">
           <li>Policy works with a lag. If you wait until inflation is back at 2% to stop tightening, you will overshoot.</li>

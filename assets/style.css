@@ -662,6 +662,157 @@ table.data tbody th { font-weight: 600; white-space: nowrap; }
 /* ---- Readable line lengths ---- */
 .section > p, .section > ul:not(.cv-list, .works, .now), .section > ol, .cv-item ul.points, .kv dd { max-width: var(--measure); }
 
+/* =========================================================
+   While a term is running: only the game is on screen.
+   Everything is tighter, and on a wide enough screen the desk,
+   the charts and the extra tabs sit side by side and fill the
+   window exactly, so nothing needs scrolling.
+   ========================================================= */
+.sim-side { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content; gap: .9rem; min-width: 0; align-content: start; }
+.side-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.brief { display: grid; gap: .5rem; min-width: 0; }
+.sim-exit { display: flex; gap: 1.25rem; }
+.help { width: min(54rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0 1.75rem 1.75rem; border: 0; border-radius: var(--round); background: var(--paper); color: var(--ink); box-shadow: 0 20px 60px rgb(10 12 30 / .35); }
+.help::backdrop { background: rgb(10 12 30 / .45); }
+.help-head { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: 1rem 0 .75rem; background: var(--paper); }
+.help .section { padding-block: 1rem; }
+
+.playing .site-header, .playing .hero, .playing #how, .playing #glossary, .playing .site-footer { display: none; }
+.playing main { padding: max(.75rem, env(safe-area-inset-top, 0px)) 0 1rem; }
+.playing .game { gap: .6rem; }
+.playing .sim-grid { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+.playing .sim-top { gap: .4rem 1.75rem; align-items: center; }
+.playing .sim-quarter { font-size: 1.5rem; }
+.playing .sim-progress { margin-top: .2rem; }
+.playing .progress { height: 4px; }
+.playing .result { min-height: 0; padding: .35rem .8rem; border-radius: 8px; }
+.playing .news { padding: .55rem .8rem; gap: .1rem; border-radius: 10px; }
+.playing .news-tag { font-size: .8125rem; }
+.playing .news-head { font-size: 1.0625rem; }
+.playing .news-detail { max-width: none; font-size: var(--small); line-height: 1.4; }
+.playing .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.playing .kpi { padding: .5rem .7rem; gap: .1rem; }
+.playing .kpi-label { font-size: .8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.playing .kpi-value { font-size: 1.3125rem; white-space: nowrap; }
+.term-over .brief { display: none; }
+.playing .kpi-note { font-size: .8125rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.playing .decision { padding: .8rem .9rem; gap: .6rem; align-content: start; }
+.playing .desk-top .board-title { display: none; }
+.playing .decision .control { gap: .3rem; }
+.playing #rate-label { display: none; }
+.playing .d-rate { font-size: 2.125rem; }
+.playing .step-btn { min-height: 2.5rem; padding-block: .4rem; }
+.playing .segmented button { min-height: 2.125rem; padding-block: .3rem; }
+.playing .slider { padding-top: 1.1rem; }
+.playing .slider input { height: 2rem; }
+.playing .s-neutral { height: 1.5rem; }
+.playing .stance { line-height: 1.4; }
+.playing .toolkit { gap: .55rem; padding-top: .55rem; }
+.playing .control-note { line-height: 1.35; }
+.playing .reading { gap: .3rem; }
+.playing .decision .btn-primary { min-height: 2.75rem; }
+.playing .btn-ghost { min-height: 2.5rem; padding-block: .4rem; }
+.playing .transport .btn-ghost { min-height: 2.125rem; }
+.playing .transport { flex-wrap: nowrap; }
+.playing .transport .btn-ghost { flex: none; }
+.playing .sim-right { gap: .6rem; }
+.playing .stance { font-size: .8125rem; }
+.playing .reading .scale-labels { display: none; }
+.playing .decision > .decision-actions { padding: 0; }
+.playing .stepper-sm .step-btn { min-width: 2.4rem; padding-inline: .3rem; }
+
+@media (min-width: 1100px) and (min-height: 560px) {
+  .playing .wrap { max-width: 120rem; padding-inline: clamp(12px, 1.5vw, 28px); }
+  .playing main { padding: .6rem 0; }
+  .playing .game { height: calc(100vh - 1.2rem); height: calc(100dvh - 1.2rem); grid-template-rows: auto auto minmax(0, 1fr); }
+  .playing .sim-grid {
+    grid-template-columns: minmax(20rem, 22rem) minmax(0, 1fr) minmax(17.5rem, 21rem);
+    grid-template-rows: 4.75rem auto minmax(0, 1fr); column-gap: 1rem; min-height: 0; align-items: stretch;
+  }
+  .playing .sim-left { grid-column: 1; grid-row: 1 / -1; min-height: 0; overflow: auto; scrollbar-width: thin; align-content: start; }
+  .playing .brief { grid-column: 3; grid-row: 1 / 3; }
+  .playing .kpis { grid-column: 2; grid-row: 1; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .playing .sim-right { grid-column: 2; grid-row: 2 / 4; min-height: 0; display: flex; flex-direction: column; gap: .4rem; }
+  .playing .sim-side { grid-column: 3; grid-row: 3; min-height: 0; overflow: auto; scrollbar-width: thin; }
+  /* The tabs stay in place while the panel below them scrolls */
+  .playing:not(.term-over) .side-tabs { position: sticky; top: 0; z-index: 2; background: linear-gradient(var(--press), var(--press)), var(--paper); }
+  /* The panel is narrow: the full log is there once the term is over */
+  .playing:not(.term-over) .log-more { display: none; }
+  .playing .view-bar { display: flex; flex-wrap: wrap; gap: .4rem .75rem; align-items: center; }
+  .playing .view-bar .segmented { grid-template-columns: repeat(3, auto); }
+  .playing .view-bar .segmented button { padding-inline: .6rem; }
+  .playing .compare { flex-wrap: nowrap; gap: .35rem; }
+  .playing .chip { min-height: 2.125rem; padding-inline: .55rem; white-space: nowrap; }
+  .playing #cmp-note, .playing .proj-note, .playing .chart-legend { display: none; }
+  .playing #buys { margin: 0; }
+  .playing .charts { flex: 1 1 0; min-height: 0; gap: .4rem 1rem; grid-auto-rows: minmax(0, 1fr); }
+  .playing .charts[data-count="4"], .playing .charts[data-count="5"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .playing .charts[data-count="5"] .chart:first-child { grid-column: 1 / -1; }
+  .playing .chart { min-height: 0; gap: .1rem; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+  .playing .chart figcaption { flex-wrap: nowrap; white-space: nowrap; font-size: .8125rem; }
+  .playing .chart figcaption .muted { overflow: hidden; text-overflow: ellipsis; }
+  .playing .chart svg { height: 100%; min-height: 0; }
+  .playing #map-wrap { flex: 1 1 0; }
+  .playing .desk-head, .playing .desk-row { grid-template-columns: minmax(0, 1fr) 4.25rem 4.75rem; gap: .5rem; padding-inline: .5rem; }
+
+  .playing .sim-side { gap: .5rem; }
+  .playing .board { gap: .4rem; }
+  .playing .desk-row { min-height: 2.5rem; padding-block: .3rem; }
+  .playing .desk-head { padding-block: .2rem .35rem; }
+  .playing .log-scroll { margin: 0; }
+
+  /* The report needs more width than the desk; the tabs move below it. */
+  .term-over .game { height: auto; }
+  .term-over .sim-grid { grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); grid-template-rows: 4.75rem auto minmax(22rem, calc(100vh - 16rem)) auto; }
+  .term-over .sim-right { grid-row: 2 / 4; }
+  .term-over .sim-left { grid-row: 1 / 4; }
+  .term-over .sim-side { grid-column: 1 / -1; grid-row: 4; }
+  .term-over .end { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: .8rem 1.75rem; padding: 1.25rem; }
+  .term-over .end > * { grid-column: 1 / -1; }
+  .term-over .end > .vs { grid-column: auto; align-content: start; }
+  .term-over .end-grade { font-size: 4.5rem; }
+  .term-over .vs-row { grid-template-columns: 5rem minmax(0, 1fr) 2.5rem; }
+}
+/* Narrow laptop windows: more room for the charts */
+@media (min-width: 1100px) and (max-width: 1420px) and (min-height: 560px) {
+  .playing:not(.term-over) .sim-grid { grid-template-columns: 20rem minmax(0, 1fr) 17.5rem; column-gap: .8rem; }
+  .playing .kpi { padding-inline: .5rem .2rem; }
+  .playing .kpi-label { letter-spacing: -.01em; }
+  .playing .kpi-value { font-size: 1.1875rem; }
+  .playing .chip { gap: .3rem; padding-inline: .45rem; }
+  .playing .chip-line { width: 12px; }
+  .playing .stance { font-size: .78rem; letter-spacing: -.01em; }
+  .playing .stepper-sm { gap: .15rem; }
+  .playing .stepper-sm .step-btn { min-width: 2.1rem; padding-inline: .15rem; font-size: .8125rem; }
+  .playing .view-bar { gap: .4rem; }
+}
+/* Phones and tablets: the rate and the button come first, the rest of the desk follows */
+@media (max-width: 1099px) {
+  .playing .desk-top { order: 1; }
+  .playing .reading { order: 2; }
+  .playing .transport { order: 3; }
+}
+@media (max-width: 560px) {
+  .playing .sim-mandate:nth-of-type(2) { display: none; }
+  .playing .sim-exit { gap: .9rem; margin-left: auto; }
+  .playing .sim-mandate { display: flex; gap: .5rem; align-items: baseline; }
+  .playing .sim-cred { display: flex; }
+  .playing .sim-cred .meter { width: 2.5rem; }
+  .playing .kpi { padding-block: .35rem; }
+  .playing .kpi-note { display: none; }
+}
+/* Short laptop windows */
+@media (min-width: 1100px) and (min-height: 560px) and (max-height: 690px) {
+  .playing .decision { padding: .55rem .8rem; gap: .45rem; }
+  .playing .toolkit { gap: .4rem; padding-top: .4rem; }
+  .playing .desk-hint, .playing #desk-hint, .playing #side-models .control-note { display: none; }
+}
+@media (min-width: 1100px) and (min-height: 560px) and (max-height: 620px) {
+  .playing .reading, .playing #d-fg-note { display: none; }
+  .playing .desk-row { min-height: 2rem; padding-block: .1rem; line-height: 1.15; }
+  .playing .desk-head { padding-block: 0 .15rem; line-height: 1.15; }
+}
+
 /* ---- Print (mainly for the CV) ---- */
 @media (max-width: 370px) {
   .decision { padding-inline: .85rem; }

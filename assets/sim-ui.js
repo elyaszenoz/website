@@ -40,6 +40,11 @@
     if (top >= 0 && top < window.innerHeight * 0.35) return;
     el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
   }
+  // While a term is running, a wide enough screen shows the whole game at once and the
+  // charts take the room that is left. The same condition is in style.css (one screen).
+  var wide = window.matchMedia('(min-width: 1100px) and (min-height: 560px)');
+  function oneScreen() { return wide.matches && document.body.classList.contains('playing'); }
+  function setPlaying(on) { document.body.classList.toggle('playing', on); }
   // Briefly highlight what changed after a decision.
   function flash(el) {
     if (calm || !el || el.hidden) return;
@@ -105,7 +110,7 @@
     showChoice();
     var pts = parseInt(parts[1], 10);
     pts = pts >= 0 && pts <= 100 ? pts : null;
-    $('game').hidden = true; $('setup').hidden = false; $('challenge').hidden = false;
+    $('game').hidden = true; $('setup').hidden = false; $('challenge').hidden = false; setPlaying(false);
     text($('challenge-text'), (pts == null ? 'Someone shared an economy with you: ' : 'Can you beat ' + pts + ' points? You have been challenged on ') +
       setupName(setup) + '. You will face exactly the same shocks.');
     $('challenge-go').onclick = function () { startGame(c.seed, pts); };
@@ -141,11 +146,12 @@
     prop = { i: game.i, qe: 0, ccyb: 0, fg: 0 };
     $('setup').hidden = true;
     $('game').hidden = false;
+    setPlaying(true);
+    document.body.classList.remove('term-over');
     $('end').hidden = true;
     $('play').hidden = false;
     $('log-body').innerHTML = '';
     $('tk').hidden = !game.model.toolkit;
-    $('tk-note').hidden = !game.model.toolkit;
     Array.prototype.forEach.call(document.querySelectorAll('.log-tk'), function (th) { th.hidden = !game.model.toolkit; });
     text($('game-label'), game.scenario.name + ' · ' + game.model.name + ' · ' + (game.mystery ? S.MYSTERY : game.belief).name + (target == null ? '' : ' · Beat ' + target));
     text($('code'), S.encode(game));
@@ -157,7 +163,7 @@
     buildDesk();
     buildCharts();
     fit();
-    bringIntoView($('game'));
+    window.scrollTo(0, 0);
   }
 
   function showSetup() {
@@ -165,6 +171,7 @@
     $('challenge').hidden = true;
     $('game').hidden = true;
     $('setup').hidden = false;
+    setPlaying(false);
     updateBest();
     bringIntoView($('sim'));
   }
@@ -178,13 +185,13 @@
       state: function (s) { var d = Math.abs(s.pi - 2); return d <= 1 ? 'ok' : d <= 2.5 ? 'warn' : 'bad'; }
     },
     pie: {
-      label: 'Expected inflation', value: function (s) { return pct(S.expected(s, 0)); },
-      note: function () { return game.mystery ? 'If ' + S.BELIEFS[lens].name.toLowerCase() + ' is right' : 'What people expect next'; }
+      label: 'Expectations', value: function (s) { return pct(S.expected(s, 0)); },
+      note: function () { return game.mystery ? 'If ' + S.BELIEFS[lens].name.toLowerCase() + ' is right' : 'Inflation ahead'; }
     },
     y: {
       label: 'Output gap', value: function (s) { return sgn(s.y) + '%'; },
       note: function (s) {
-        if (s.model.toolkit) return 'Unemployment ' + pct(4.8 - 0.5 * s.y);
+        if (s.model.toolkit) return 'Jobless ' + pct(4.8 - 0.5 * s.y);
         return Math.abs(s.y) < 0.75 ? 'Near potential' : s.y > 0 ? 'Overheating' : 'Spare capacity';
       },
       state: function (s) { var a = Math.abs(s.y); return a < 1.25 ? 'ok' : a < 2.5 ? 'warn' : 'bad'; }
@@ -198,29 +205,29 @@
       note: function (s) {
         if (s.model.toolkit) return 'Real rate ' + pct(s.i - S.expected(s, 0));
         var h = s.history; if (!h.length) return 'Inherited';
-        var d = h[h.length - 1].di; return Math.abs(d) < 1e-9 ? 'Held last quarter' : 'Last move ' + bp(d);
+        var d = h[h.length - 1].di; return Math.abs(d) < 1e-9 ? 'Held' : 'Moved ' + bp(d);
       }
     },
     rr: {
       label: 'Real rate', value: function (s) { return pct(s.i - S.expected(s, 0)); },
       note: function (s) {
         var d = s.i - S.expected(s, 0) - s.rstar;
-        return (d > 0.5 ? 'Restrictive' : d < -0.5 ? 'Stimulative' : 'Roughly neutral') + ' · r* ≈ ' + pct(s.rstar);
+        return d > 0.5 ? 'Restrictive' : d < -0.5 ? 'Stimulative' : 'Near neutral';
       }
     },
     e: {
       label: 'Exchange rate', value: function (s) { return (100 + s.e).toFixed(1); },
-      note: function (s) { return s.e > 1 ? 'Stronger currency' : s.e < -1 ? 'Weaker currency' : 'Near baseline 100'; },
+      note: function (s) { return s.e > 1 ? 'Stronger' : s.e < -1 ? 'Weaker' : 'Near 100'; },
       state: function (s) { return Math.abs(s.e) > 8 ? 'warn' : 'ok'; }
     },
     cg: {
       label: 'Credit gap', value: function (s) { return sgn(s.cg) + ' pp'; },
-      note: function (s) { return s.cg > 4 ? 'Credit boom' : s.cg < -2 ? 'Credit crunch' : 'Normal credit growth'; },
+      note: function (s) { return s.cg > 4 ? 'Credit boom' : s.cg < -2 ? 'Credit crunch' : 'Normal growth'; },
       state: function (s) { return s.cg > 6 ? 'bad' : s.cg > 4 || s.cg < -2 ? 'warn' : 'ok'; }
     },
     risk: {
       label: 'Crisis risk', value: function (s) { return pct(100 * S.crisisRisk(s.cg)); },
-      note: function () { return 'Chance next quarter'; },
+      note: function () { return 'Next quarter'; },
       state: function (s) { var r = S.crisisRisk(s.cg); return r > 0.06 ? 'bad' : r > 0.025 ? 'warn' : 'ok'; }
     }
   };
@@ -244,7 +251,7 @@
     kpiKeys(game.model).forEach(function (k) {
       var d = KPI[k];
       text($('kpi-' + k + '-v'), d.value(v));
-      text($('kpi-' + k + '-n'), d.note(v));
+      text($('kpi-' + k + '-n'), d.note(v)); $('kpi-' + k + '-n').title = d.note(v);
       if (d.state) $('kpi-' + k).setAttribute('data-state', d.state(v)); else $('kpi-' + k).removeAttribute('data-state');
     });
   }
@@ -273,7 +280,7 @@
       var cap = make('figcaption');
       cap.appendChild(make('span', 'key ' + c.cls));
       cap.appendChild(make('strong', null, c.title));
-      cap.appendChild(make('span', 'muted', ' · ' + c.unit));
+      cap.appendChild(make('span', 'muted chart-unit', '· ' + c.unit));
       var read = make('span', 'chart-read'); read.id = 'read-' + c.key; cap.appendChild(read);
       fig.appendChild(cap);
       var svg = document.createElementNS(NS, 'svg'); svg.id = 'chart-' + c.key;
@@ -283,6 +290,7 @@
       fig.appendChild(svg);
       wrap.appendChild(fig);
     });
+    wrap.setAttribute('data-count', wrap.children.length);
     $('map-wrap').hidden = view !== 'map';
     $('buys').hidden = view !== 'levels';
     Array.prototype.forEach.call(document.querySelectorAll('[data-view]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === view)); });
@@ -308,7 +316,7 @@
     var svg = $('chart-' + c.key); if (!svg) return;
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var W = Math.max(260, Math.round(svg.parentNode.clientWidth || 600));
-    var H = W < 480 ? 118 : 132, L = 30, R = 8, T = 8, B = 20, N = S.QUARTERS;
+    var H = oneScreen() ? Math.max(40, svg.clientHeight) : W < 480 ? 118 : 132, L = 30, R = 8, T = 8, B = 20, N = S.QUARTERS;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     var hist = [start0[c.key]].concat(game.history.map(c.get));
     var pv = tween < 1 ? [] : proj.map(c.get);
@@ -326,6 +334,7 @@
     if (c.band) svg.appendChild(el('rect', { x: L, y: y(c.band[1]), width: W - L - R, height: y(c.band[0]) - y(c.band[1]), class: 'c-band' }));
     if (c.danger != null && c.danger < hi) svg.appendChild(el('rect', { x: L, y: y(hi), width: W - L - R, height: y(c.danger) - y(hi), class: 'c-danger' }));
     var span = hi - lo, stepV = span > 40 ? 20 : span > 24 ? 10 : span > 16 ? 4 : span >= 8 ? 2 : 1;
+    while (stepV * (H - T - B) / span < 14) stepV *= 2;
     for (var v = Math.ceil(lo / stepV) * stepV; v <= hi; v += stepV) {
       svg.appendChild(el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: v === 0 ? 'c-zero' : 'c-grid' }));
       svg.appendChild(el('text', { x: L - 6, y: y(v) + 3.5, 'text-anchor': 'end', class: 'c-tick' }, num(v, 0)));
@@ -377,7 +386,7 @@
   // Inflation against the output gap. The rings join points with equal loss.
   function drawMap(proj) {
     var svg = $('map'); while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var W = Math.max(280, Math.round(svg.parentNode.clientWidth || 600)), H = Math.round(Math.min(520, W * 0.8)), L = 30, R = 10, T = 10, B = 30;
+    var W = Math.max(280, Math.round(svg.parentNode.clientWidth || 600)), H = oneScreen() ? Math.max(200, svg.clientHeight) : Math.round(Math.min(520, W * 0.8)), L = 30, R = 10, T = 10, B = 30;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     var pts = [[start0.y, start0.pi]].concat(game.history.map(function (r) { return [r.y, r.pi]; }));
     var n = pts.length;
@@ -549,7 +558,7 @@
     } else if (s.t === 0) {
       tag = 'Your first briefing'; head = s.scenario.name; detail = s.scenario.blurb;
     } else if (s.over) {
-      tag = 'Term over'; head = s.fired ? 'Parliament has asked for your resignation' : 'Your six-year term is complete'; detail = 'Your report is below.';
+      tag = 'Term over'; head = s.fired ? 'Parliament has asked for your resignation' : 'Your six-year term is complete'; detail = 'Your report is ready.';
     } else {
       tag = 'Markets'; head = commentary(s); detail = 'Expected inflation: ' + pct(S.expected(S.through(s, lens), 0)) + '. Neutral real rate (r*): about ' + pct(s.rstar) + '.';
     }
@@ -557,8 +566,8 @@
     if (gov.length && !kind) { tag = 'Government'; kind = 'event'; head = gov[0].headline; detail = gov[0].detail + ' It hits the economy this quarter.'; gov = gov.slice(1); }
     also = also.concat(gov.map(function (g) { return g.headline; }));
     if (also.length) detail = 'Also this quarter: ' + also.join('; ') + '.'; // instead of the detail, so the box keeps its size
-    $('strike').hidden = !s.strikes || s.over; $('result-now').hidden = !$('strike').hidden;
-    text($('result-news'), head + '.');
+    $('strike').hidden = !s.strikes || s.over;
+    $('result-text').parentNode.hidden = !$('strike').hidden;   // the warning takes the place of last quarter's result
     $('news').setAttribute('data-kind', kind);
     text($('news-tag'), tag); text($('news-head'), head); text($('news-detail'), detail);
   }
@@ -605,20 +614,17 @@
 
     var said = 'You raised to 10.00%' + (M.toolkit ? ', breaking your guidance' : '') + '. Inflation −0.0%, output gap −0.0%.';
     text($('result-q'), '2028 Q4');
-    tallest($('result'), moods.concat(heads).map(function (h) {
-      return function () { $('strike').hidden = true; $('result-now').hidden = false; text($('result-text'), said); text($('result-news'), h + '.'); };
-    }).concat(function () { $('strike').hidden = false; $('result-now').hidden = true; }));
+    tallest($('result'), [
+      function () { $('strike').hidden = true; $('result-text').parentNode.hidden = false; text($('result-text'), said); },
+      function () { $('strike').hidden = false; $('result-text').parentNode.hidden = true; }
+    ]);
 
-    tallest($('d-stance'), ['above neutral. This slows spending hard.', 'below neutral. This boosts spending hard.'].map(function (t) {
-      return function () { text($('d-stance'), 'Real rate −0.0%, 0.0 points ' + t); };
-    }));
-    if (M.toolkit) tallest($('d-fg-note'), ['Last quarter you signalled low rates. Raising now would break that promise.', 'Guidance moves expectations straight away. Next quarter you must not move against it.'].map(function (t) {
-      return function () { text($('d-fg-note'), t); };
-    }));
+    tallest($('d-stance'), [function () { text($('d-stance'), 'Real rate −0.0%: 0.0 below neutral, boosts spending'); }]);
+    if (M.toolkit) tallest($('d-fg-note'), [function () { text($('d-fg-note'), 'You promised low rates. Raising breaks that.'); }]);
     tallest($('m-label').parentNode, [function () { text($('m-label'), 'Slightly hawkish'); }]);
     tallest($('cmp-note'), [function () { text($('cmp-note'), 'Same shocks, different decisions. The number is each rule\'s score so far; yours is 100.'); }]);
     // indicators: the note may take one more line in some quarters, so every note keeps the room of its longest text
-    var notes = { pi: ['Inside 1–3% band'], y: ['Unemployment 0.0%', 'Spare capacity'], i: ['Real rate −0.0%', 'Last move +100 bp', 'Held last quarter'], rr: ['Roughly neutral · r* ≈ −0.0%'], e: ['Near baseline 100', 'Stronger currency'], cg: ['Normal credit growth'] };
+    var notes = { pi: ['Inside 1–3% band'], y: ['Jobless 0.0%', 'Spare capacity'], i: ['Real rate −0.0%', 'Moved +100 bp'], rr: ['Near neutral'], e: ['Near 100'], cg: ['Normal growth'] };
     kpiKeys(M).forEach(function (k) {
       var n = $('kpi-' + k + '-n');
       if (notes[k]) tallest(n, notes[k].map(function (t) { return function () { text(n, t); }; }));
@@ -646,8 +652,8 @@
     $('s-neutral').setAttribute('data-side', at < 0.2 ? 'left' : at > 0.8 ? 'right' : 'mid');
     text($('s-neutral-v'), (neutral < lo ? '← ' : '') + 'Neutral ≈ ' + pct(neutral) + (neutral > hi ? ' →' : ''));
     var gap = prop.i - neutral;
-    text($('d-stance'), 'Real rate ' + pct(prop.i - piE) + ', ' + (Math.abs(gap) < 0.25 ? 'about neutral. The economy coasts.' :
-      num(Math.abs(gap)) + ' points ' + (gap > 0 ? 'above neutral. This slows spending' : 'below neutral. This boosts spending') + (Math.abs(gap) > 2.5 ? ' hard.' : '.')));
+    text($('d-stance'), 'Real rate ' + pct(prop.i - piE) + (Math.abs(gap) < 0.25 ? ': about neutral, no push either way' :
+      ': ' + num(Math.abs(gap)) + (gap > 0 ? ' above neutral, slows spending' : ' below neutral, boosts spending')));
     var ch = $('d-change'); text(ch, Math.abs(d) < 1e-9 ? 'Hold' : bp(d)); ch.setAttribute('data-dir', d > 0 ? 'up' : d < 0 ? 'down' : 'flat');
     $('d-down').disabled = prop.i <= 0 || d <= -1 + 1e-9;
     $('d-up').disabled = d >= 1 - 1e-9;
@@ -657,13 +663,13 @@
       $('d-qe-down').disabled = prop.qe <= 0 || dq <= -5;
       $('d-qe-up').disabled = prop.qe >= 40 || dq >= 5;
       text($('d-ccyb'), prop.ccyb.toFixed(1) + '%');
-      var db = prop.ccyb - game.ccyb; text($('d-ccyb-ch'), Math.abs(db) < 1e-9 ? 'No change' : (db > 0 ? 'Raise ' : 'Release ') + Math.abs(db).toFixed(1) + ' pp');
+      var db = prop.ccyb - game.ccyb; text($('d-ccyb-ch'), Math.abs(db) < 1e-9 ? 'No change' : (db > 0 ? '+' : '−') + Math.abs(db).toFixed(1) + ' pp');
       $('d-ccyb-down').disabled = prop.ccyb <= 0;
       $('d-ccyb-up').disabled = prop.ccyb >= 2.5 || db >= 0.5 - 1e-9;
       Array.prototype.forEach.call(document.querySelectorAll('[data-fg]'), function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-fg') === prop.fg)); });
-      text($('d-fg-note'), game.fg > 0 ? 'Last quarter you signalled hikes. Cutting now would break that promise.' :
-        game.fg < 0 ? 'Last quarter you signalled low rates. Raising now would break that promise.' :
-        'Guidance moves expectations straight away. Next quarter you must not move against it.');
+      text($('d-fg-note'), game.fg > 0 ? 'You promised hikes. Cutting breaks that.' :
+        game.fg < 0 ? 'You promised low rates. Raising breaks that.' :
+        'Next quarter you must not move against it.');
     }
     var st = stanceOf(prop);
     $('m-needle').style.left = (50 + 50 * st) + '%';
@@ -777,7 +783,7 @@
     renderKpis();
     renderResult(h[h.length - 1]);
     if (!s.over) { if (pilot !== 'you') follow(); renderBoard(); renderDecision(); }
-    else { stopAuto(); drawCharts(); finish(); }
+    else { stopAuto(); finish(); drawCharts(); }
   }
 
   function announce(running) {
@@ -792,7 +798,7 @@
     var button = $('d-go'), before = button.getBoundingClientRect().top;
     render();
     // The page stays where the player left it; only the report at the end of a term comes into view.
-    if (game.over) bringIntoView($('end'));
+    if (game.over) { if (oneScreen()) window.scrollTo(0, 0); else bringIntoView($('end')); }
     else window.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: 'instant' });
     play(running && fast ? 150 : 420);
     flash($('result')); flash($('news'));
@@ -806,7 +812,7 @@
     if (r.event) news.unshift(r.event.headline);
     if (r.crisis) news.unshift('Financial crisis');
     cells.push(pct(r.pi), sgn(r.y) + '%', news.join('; '));
-    cells.forEach(function (v, k) { tr.appendChild(make('td', k === cells.length - 1 ? 'log-ev' : null, v)); });
+    cells.forEach(function (v, k) { tr.appendChild(make('td', k === cells.length - 1 ? 'log-ev' : k > 1 && k < cells.length - 3 ? 'log-more' : null, v)); });
     $('log-body').insertBefore(tr, $('log-body').firstChild);
   }
 
@@ -817,6 +823,7 @@
     var ac = ends.taylor;
     $('play').hidden = true;
     $('end').hidden = false;
+    document.body.classList.add('term-over');
     text($('e-grade'), sc.grade);
     text($('e-points'), sc.points + ' points');
     text($('e-title'), game.fired ? 'Dismissed after ' + sc.quarters + ' quarters' :
@@ -889,6 +896,23 @@
       b.addEventListener('click', function () { view = b.getAttribute('data-view'); buildCharts(); drawCharts(); });
     });
     Object.keys(ALTS).forEach(function (k) { $('cmp-' + k).addEventListener('click', function () { compare[k] = !compare[k]; renderCompare(); drawCharts(); }); });
+    Array.prototype.forEach.call(document.querySelectorAll('.side-tabs button'), function (b) {
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(document.querySelectorAll('.side-tabs button'), function (o) {
+          o.setAttribute('aria-pressed', String(o === b));
+          $('side-' + o.getAttribute('data-side')).hidden = o !== b;
+        });
+        if (b.getAttribute('data-side') === 'board' && game && !game.over) { measureBoard(); renderBoard(); }
+      });
+    });
+    // The help window shows the page's own "How to play" and glossary sections.
+    $('help-open').addEventListener('click', function () {
+      var body = $('help-body');
+      if (!body.firstChild) ['how', 'glossary'].forEach(function (id) { var c = $(id).cloneNode(true); c.removeAttribute('id'); body.appendChild(c); });
+      stopAuto();
+      $('help').showModal();
+    });
+    $('help-close').addEventListener('click', function () { $('help').close(); });
     $('surprise').addEventListener('click', shuffle);
     $('quick').addEventListener('click', function () { startGame(); });
     $('code-go').addEventListener('click', loadCode);
@@ -908,7 +932,7 @@
     // Space announces. Arrow keys move the rate while the decision panel has focus, or while nothing
     // else has focus and the rate is on screen. Otherwise they scroll as usual.
     document.addEventListener('keydown', function (e) {
-      if (!game || game.over || $('game').hidden || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (!game || game.over || $('game').hidden || $('help').open || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown' && e.key !== ' ') return;
       var a = document.activeElement;
       if (e.key === ' ') { if (e.repeat || (a && a !== document.body && a !== $('d-slider'))) return; }
